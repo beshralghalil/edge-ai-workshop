@@ -6,10 +6,32 @@ treatment room. It runs on a Radxa ROCK 5C (Rockchip RK3588S2).
 
 ![ClearRoom](animations/posters/A00_room_monitor.png)
 
-## Way 1: on your own computer (needed for Lecture 7)
+## Way 1: in the browser
 
-You need **Python 3.13** ([python.org](https://www.python.org/downloads/); 3.10 to 3.14 work, 3.15 does not yet) and 2 GB of disk space.
-Install before the workshop, it downloads a lot.
+| | Lecture | Open in |
+|---|---|---|
+| 1 | [It works on my laptop](notebooks/day1/L1_it_works_on_my_laptop.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L1_it_works_on_my_laptop.ipynb) |
+| 2 | [Meet the board](notebooks/day1/L2_meet_the_board.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L2_meet_the_board.ipynb) |
+| 3 | [Speaking the NPU's language](notebooks/day1/L3_speaking_the_npus_language.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L3_speaking_the_npus_language.ipynb) |
+| 4 | [Compiling for the chip](notebooks/day1/L4_compiling_for_the_chip.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L4_compiling_for_the_chip.ipynb) |
+| 5 | [Fewer bits](notebooks/day1/L5_fewer_bits.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L5_fewer_bits.ipynb) |
+| 6 | [Running it for real](notebooks/day1/L6_running_it_for_real.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L6_running_it_for_real.ipynb) |
+| 7 | [We challenge you](notebooks/day1/L7_we_challenge_you.ipynb) | needs the board |
+| 8 | [Fast model, slow system](notebooks/day2/L8_fast_model_slow_system.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L8_fast_model_slow_system.ipynb) |
+| 9 | [Camera and preprocessing](notebooks/day2/L9_camera_and_preprocessing.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L9_camera_and_preprocessing.ipynb) |
+| 10 | [From tensors to people](notebooks/day2/L10_from_tensors_to_people.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L10_from_tensors_to_people.ipynb) |
+| 11 | [Doing things at once](notebooks/day2/L11_doing_things_at_once.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L11_doing_things_at_once.ipynb) |
+| 12 | [Memory and concurrency](notebooks/day2/L12_memory_and_concurrency.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L12_memory_and_concurrency.ipynb) |
+| 13 | [From demo to product](notebooks/day2/L13_from_demo_to_product.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L13_from_demo_to_product.ipynb) |
+| 14 | [When it breaks](notebooks/day2/L14_when_it_breaks.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L14_when_it_breaks.ipynb) |
+| 15 | [Final challenge](notebooks/day2/L15_final_challenge.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L15_final_challenge.ipynb) |
+
+Lectures 1 to 7 are day 1, 8 to 15 day 2. Colab forgets your changes unless you choose *File → Save a copy in Drive*.
+
+
+## Way 2: on your own computer (needed for Lecture 7)
+
+`Python` must be installed.
 
 1. Green button **Code → Download ZIP**, unpack it into a short path such as `C:\workshop`. (Or `git clone --depth 1` this repository.)
 2. Open a terminal in this folder.
@@ -32,30 +54,6 @@ With [uv](https://docs.astral.sh/uv/) instead of pip: `uv sync`, then `uv run ju
 
 Open `notebooks/day1/L1_it_works_on_my_laptop.ipynb` and run the cells from the top. If a video plays, everything works. Models, videos and
 pictures are already in the folder.
-
-## Way 2: in the browser
-
-Nothing to install, only a Google account: click *Colab*. The first cell of each notebook gets the files (about a minute).
-
-| | Lecture | Open in |
-|---|---|---|
-| 1 | [It works on my laptop](notebooks/day1/L1_it_works_on_my_laptop.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L1_it_works_on_my_laptop.ipynb) |
-| 2 | [Meet the board](notebooks/day1/L2_meet_the_board.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L2_meet_the_board.ipynb) |
-| 3 | [Speaking the NPU's language](notebooks/day1/L3_speaking_the_npus_language.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L3_speaking_the_npus_language.ipynb) |
-| 4 | [Compiling for the chip](notebooks/day1/L4_compiling_for_the_chip.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L4_compiling_for_the_chip.ipynb) |
-| 5 | [Fewer bits](notebooks/day1/L5_fewer_bits.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L5_fewer_bits.ipynb) |
-| 6 | [Running it for real](notebooks/day1/L6_running_it_for_real.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L6_running_it_for_real.ipynb) |
-| 7 | [We challenge you](notebooks/day1/L7_we_challenge_you.ipynb) | needs the board |
-| 8 | [Fast model, slow system](notebooks/day2/L8_fast_model_slow_system.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L8_fast_model_slow_system.ipynb) |
-| 9 | [Camera and preprocessing](notebooks/day2/L9_camera_and_preprocessing.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L9_camera_and_preprocessing.ipynb) |
-| 10 | [From tensors to people](notebooks/day2/L10_from_tensors_to_people.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L10_from_tensors_to_people.ipynb) |
-| 11 | [Doing things at once](notebooks/day2/L11_doing_things_at_once.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L11_doing_things_at_once.ipynb) |
-| 12 | [Memory and concurrency](notebooks/day2/L12_memory_and_concurrency.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L12_memory_and_concurrency.ipynb) |
-| 13 | [From demo to product](notebooks/day2/L13_from_demo_to_product.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L13_from_demo_to_product.ipynb) |
-| 14 | [When it breaks](notebooks/day2/L14_when_it_breaks.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L14_when_it_breaks.ipynb) |
-| 15 | [Final challenge](notebooks/day2/L15_final_challenge.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L15_final_challenge.ipynb) |
-
-Lectures 1 to 7 are day 1, 8 to 15 day 2. Colab forgets your changes unless you choose *File → Save a copy in Drive*.
 
 ## With or without the board
 
