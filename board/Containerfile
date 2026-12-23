@@ -1,0 +1,11 @@
+# Board server image (built on the board by deploy.sh). The code is mounted at /app, not copied,
+# so a redeploy only restarts the container.
+FROM docker.io/library/python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends v4l-utils libglib2.0-0 libgl1 \
+ && rm -rf /var/lib/apt/lists/*
+COPY board/runtime/librknnrt.so /usr/lib/librknnrt.so
+RUN pip install --no-cache-dir rknn-toolkit-lite2==2.5.0 numpy==1.26.4 "opencv-python-headless<4.11" \
+    onnxruntime fastapi uvicorn python-multipart pyyaml psutil
+WORKDIR /app
+ENV PYTHONPATH=/app PYTHONUNBUFFERED=1
+CMD ["python", "-m", "board.server", "--config", "/app/board/config.yaml"]

@@ -1,0 +1,21 @@
+# for the people who teach: guide with all solutions, notes, study material
+/instructor/
+
+# comes from somewhere else (see README, "Not in this repository")
+.venv/
+/board/runtime/
+/media/hospital.mp4
+
+# written while working
+/notebooks/work/
+/animations/media/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# local tools
+/graft/
+/.ignore
+.claude/
+.vscode/
+.env

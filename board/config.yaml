@@ -1,0 +1,22 @@
+# Board server settings (on the board: python -m board.server).
+host: 0.0.0.0
+port: 8554                        # already open in the board firewall (it is the RTSP port, unused here)
+data_dir: /data/workshop          # uploaded student models are kept in <data_dir>/models
+instructor_key: CHANGE-ME         # sent as header X-Key; lifts the limits. Set your own before class.
+mock: false                       # true = laptop rehearsal: the ONNX model on the CPU instead of the NPU
+mock_camera: true                 # true = the cameras replay media/clip.mp4; set false in class for the real ones
+default_model: yolov8s_int8.rknn  # used by the live stream and when a request names no model
+zone: [[587, 1120], [2293, 1067], [2559, 1919], [267, 1919]]   # protected area, camera pixels (2560x1920); set it for the real room
+
+cameras:                          # rkisp main path of each sensor
+  - {name: door, video: /dev/video31, width: 2560, height: 1920}   # the sensor's native size, 15 FPS
+  - {name: lab,  video: /dev/video22, width: 2560, height: 1920}
+
+limits:                           # per student address; the instructor key ignores all of them
+  requests_per_minute: 30
+  snapshot_interval_s: 1
+  uploads_per_student: 3          # the oldest is replaced
+  max_upload_mb: 40               # also the cap for any request body
+  max_bench_runs: 300
+  max_pipeline_s: 10
+  max_queue: 8                    # jobs waiting for the NPU; beyond that students get 429

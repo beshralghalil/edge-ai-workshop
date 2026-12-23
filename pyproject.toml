@@ -1,0 +1,40 @@
+[project]
+name = "edge-ai-workshop"
+version = "1.0.0"
+description = "Edge AI Deployment on Rockchip: 2-day hands-on workshop"
+readme = "README.md"
+# RKNN-Toolkit2 2.5.0 ships wheels for Python <= 3.12 only.
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy<=1.26.4",                 # pinned by rknn-toolkit2
+    "opencv-python>=4.8,<4.11",
+    "matplotlib>=3.8",
+    "ipywidgets>=8",
+    "jupyterlab>=4",
+    "requests>=2.31",
+    "onnx>=1.16.1,<=1.18.0",
+    "onnxruntime>=1.17",
+    "onnxslim>=0.1.40",
+    "torch==2.2.0",
+    "torchvision==0.17.0",
+    "psutil>=5.9",
+    # Converter: Linux only; also built for ARM64, but tested by us on x86-64 (Windows/macOS: WSL2 or Colab)
+    "rknn-toolkit2==2.5.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "setuptools<80.1; sys_platform == 'linux' and platform_machine == 'x86_64'",   # toolkit imports pkg_resources
+]
+
+[tool.uv]
+package = false                  # notebooks + notebooks/common: nothing to install as a package
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+# Only for the instructor running the board server in mock mode on a laptop: uv sync --group board
+board = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "pyyaml>=6"]

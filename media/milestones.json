@@ -1,0 +1,115 @@
+{
+  "requirements": {
+    "min_fps": 10,
+    "max_latency_ms": 200,
+    "walking_speed_m_s": 1.2
+  },
+  "milestones": [
+    {
+      "id": "P1_cpu_fp32",
+      "lecture": 1,
+      "label": "first version: everything on the CPU",
+      "short": "CPU",
+      "fps": 2.0,
+      "latency_ms": 2190,
+      "options": {
+        "model": "yolov8s.onnx",
+        "pre": "naive",
+        "post": "naive"
+      }
+    },
+    {
+      "id": "P3_npu_fp16",
+      "lecture": 4,
+      "label": "model on the NPU, FP16",
+      "short": "FP16",
+      "fps": 4.7,
+      "latency_ms": 861,
+      "options": {
+        "model": "yolov8s_fp16.rknn",
+        "pre": "naive",
+        "post": "naive"
+      }
+    },
+    {
+      "id": "P4_npu_int8",
+      "lecture": 5,
+      "label": "model on the NPU, INT8",
+      "short": "INT8",
+      "fps": 6.1,
+      "latency_ms": 632,
+      "options": {
+        "model": "yolov8s_int8.rknn",
+        "pre": "naive",
+        "post": "naive"
+      }
+    },
+    {
+      "id": "P6_rga_zero_copy",
+      "lecture": 9,
+      "label": "RGA, zero-copy preprocessing",
+      "short": "RGA",
+      "fps": 9.1,
+      "latency_ms": 360,
+      "options": {
+        "pre": "rga",
+        "view": "full",
+        "post": "naive"
+      }
+    },
+    {
+      "id": "P7_fast_post",
+      "lecture": 10,
+      "label": "fast post-processing",
+      "short": "post",
+      "fps": 11.8,
+      "latency_ms": 229,
+      "options": {
+        "pre": "rga",
+        "view": "full",
+        "post": "fast"
+      }
+    },
+    {
+      "id": "P8_threads",
+      "lecture": 11,
+      "label": "threads",
+      "short": "threads",
+      "fps": 14.6,
+      "latency_ms": 95,
+      "options": {
+        "pre": "rga",
+        "view": "full",
+        "post": "fast",
+        "mode": "threaded",
+        "queue": "drop"
+      }
+    }
+  ],
+  "source": "YOLOv8s on the RK3588S2 board, 2026-12-23. Every milestone is the whole system (board/measure.py with `options`): the real camera (AR0521 via the ISP, NV12 2560x1920 at 15 FPS), one change per milestone, full-size console picture throughout. 20 s, mean of two runs; latency = p50 from the frame's kernel timestamp to the decision. pre='rga' is emulated: no librga in the image, so the stage lasts 7.3 ms, an RGA job measured on this board in a production pipeline, while the CPU makes the same pictures. model_alone_ms: POST /bench, p50, board otherwise idle. cpu_scaling_ms: onnxruntime in the board container with 1/4/8 threads. The INT8 model takes 39 ms inside the pipeline but 46-58 ms in /bench: the memory clock (dmc_ondemand, 528-2112 MHz) rises with the camera's and the CPU's memory traffic. After any change: update this file, then re-render animations a00. npu_cores: yolov8s_int8, POST /bench, 60 runs: core='0', core='0_1_2', workers=3 (p50 and images per second); median of six rounds in random order. With the memory clock at its maximum (2112 MHz) the same runs give 36 ms / 28, 35 ms / 28 and 42 ms / 71.",
+  "cpu_scaling_ms": {
+    "1 core": 1237.7,
+    "4 big cores": 337.7,
+    "all 8 cores": 409.5
+  },
+  "model": "yolov8s",
+  "model_alone_ms": {
+    "CPU FP32": 411,
+    "NPU FP16": 102,
+    "NPU INT8": 48.7
+  },
+  "npu_cores": {
+    "one_core": {
+      "ms": 46,
+      "images_per_s": 21
+    },
+    "one_model_three_cores": {
+      "ms": 92,
+      "images_per_s": 11.6
+    },
+    "three_models": {
+      "ms": 69,
+      "images_per_s": 44
+    }
+  }
+}

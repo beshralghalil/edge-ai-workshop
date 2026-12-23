@@ -1,0 +1,5 @@
+# Laptop rehearsal: python -m board.server --config board/config.mock.yaml
+# Only what differs from config.yaml. The NPU becomes the ONNX model on the CPU, the cameras replay the clip.
+mock: true
+data_dir: /tmp/edge-board
+instructor_key: instructor
