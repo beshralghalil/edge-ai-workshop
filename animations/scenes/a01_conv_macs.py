@@ -133,18 +133,57 @@ class A01bMacCount(LoopScene):
         self.play(FadeIn(frame, shift=UP * 0.2), run_time=0.5)
 
 
-class A01CpuGpuNpu(StillScene):
-    """Multiply-adds per second per watt (illustrative)."""
+class A01cThreeProcessors(LoopScene):
+    """The same layers on one core of each processor, true to scale: 8-bit multiplications per tick of the clock."""
+    N, SIDE, TICKS = 32, 3.2, 32                       # a layer: 32 x 32 multiplications
+    TOP = 1.55                                         # upper edge of the grids
+    WHO = [("CPU", "an instruction\nfor every row", 1, TEXT), ("GPU", "an instruction\nfor every 8 rows", 8, BLUE),
+           ("NPU", "one instruction\nfor the whole layer", 32, AMBER)]      # rows per tick: 32, 256, 1024 multiplications
+
+    def setup_base(self):
+        g, lines = VGroup(), VGroup()
+        for k, (name, how, rows, color) in enumerate(self.WHO):
+            x = 4.4 * (k - 1)
+            g.add(T(name, size=36, color=color, weight="BOLD").move_to([x - 1.6, 2.95, 0], aligned_edge=LEFT),
+                  T(how, size=17, color=DIM, line_spacing=0.7).move_to([x - 0.3, 2.95, 0], aligned_edge=LEFT),
+                  Square(self.SIDE, stroke_width=0, fill_color=PANEL, fill_opacity=1).move_to([x, self.TOP - self.SIDE / 2, 0]),
+                  T(f"{rows * self.N} per tick", size=24, color=color, weight="BOLD").move_to([x, -2.0, 0]))
+            for i in range(self.N + 1):
+                d = i * self.SIDE / self.N
+                for a, b in (([x - 1.6, self.TOP - d, 0], [x + 1.6, self.TOP - d, 0]), ([x - 1.6 + d, self.TOP, 0], [x - 1.6 + d, self.TOP - self.SIDE, 0])):
+                    lines.add(Line(a, b, color=BG, stroke_width=1.5))
+        lines.set_z_index(3)
+        return [g, lines]
 
     def body(self):
-        rows = [("CPU", "good at everything", 2.2, DIM),
-                ("GPU", "parallel floats", 5.0, BLUE),
-                ("NPU", "only MACs, very fast and frugal", 8.6, AMBER)]
-        for i, (name, desc, length, col) in enumerate(rows):
-            y = 2.0 - i * 1.5
-            bar = Rectangle(width=length, height=0.65, stroke_width=0, fill_color=col,
-                            fill_opacity=0.9).move_to([-4.9 + length / 2, y, 0])
-            self.add(T(name, size=32, weight="BOLD", color=col).move_to([-5.75, y, 0]), bar,
-                     T(desc, size=24, color=TEXT).next_to(bar, DOWN, buff=0.12).align_to(bar, LEFT))
-        self.add(T("bar length: multiply-adds per second per watt (illustrative)", size=22, color=DIM)
-                 .move_to([0, -2.6, 0]))
+        clock = ValueTracker(0)
+
+        def state():
+            t = min(clock.get_value(), self.TICKS - 1e-3)
+            tick, part = int(t), t - int(t)
+            g = VGroup()
+            for k, (_, _, rows, color) in enumerate(self.WHO):
+                x, row = 4.4 * (k - 1), self.SIDE / self.N
+                done = rows * (tick + 1)                                      # rows finished after this tick
+                layers, open_rows = divmod(done, self.N)
+                shown = open_rows or self.N
+                g.add(Rectangle(width=self.SIDE, height=shown * row, stroke_width=0, fill_color=color, fill_opacity=0.8)
+                      .move_to([x, self.TOP - shown * row / 2, 0]))
+                if rows < self.N:                                             # an instruction arrives in every tick
+                    y0, y1 = 2.3, self.TOP - (shown - rows) * row
+                    g.add(RoundedRectangle(width=0.5, height=0.17, corner_radius=0.05, stroke_width=0, fill_color=RED, fill_opacity=1)
+                          .move_to([x, y0 + (y1 - y0) * min(1, 1.6 * part), 0]).set_z_index(4))
+                elif t < 1:                                                   # the NPU gets one, at the start
+                    g.add(RoundedRectangle(width=0.5, height=0.17, corner_radius=0.05, stroke_width=0, fill_color=RED, fill_opacity=1)
+                          .move_to([x, 2.3 - (2.3 - self.TOP) * part, 0]).set_z_index(4))
+                for n in range(layers):                                       # finished layers
+                    g.add(Square(0.15, stroke_width=0, fill_color=color, fill_opacity=0.9)
+                          .move_to([x - 1.5 + 0.2 * (n % 16), -2.5 - 0.2 * (n // 16), 0]))
+                g.add(T(f"{layers} layer{'s' * (layers != 1)} done", size=22, color=TEXT if layers else DIM).move_to([x, -3.1, 0]))
+            return g
+
+        live = VGroup()                              # not always_redraw: it mixes up the z-indexes when objects are added
+        live.add_updater(lambda m: setattr(m, "submobjects", state().submobjects), call_updater=True)
+        self.add(live)
+        self.play(clock.animate.set_value(self.TICKS), run_time=8, rate_func=linear)
+        live.clear_updaters()

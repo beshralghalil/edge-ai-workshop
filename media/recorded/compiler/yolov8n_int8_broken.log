@@ -1,0 +1,716 @@
+
+I Loading :   0%|                                                           | 0/126 [00:00<?, ?it/s]
+I Loading : 100%|██████████████████████████████████████████████| 126/126 [00:00<00:00, 29721.74it/s]
+[1;33mW[0m [1;33mload_onnx: The config.mean_values is None, zeros will be set for input 0![0m
+[1;33mW[0m [1;33mload_onnx: The config.std_values is None, ones will be set for input 0![0m
+D base_optimize ...
+D base_optimize done.
+D 
+D fold_constant ...
+D fold_constant done.
+D 
+D correct_ops ...
+D correct_ops done.
+D 
+D fuse_ops ...
+D fuse_ops results:
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.0/act/Sigmoid', '/model.0/act/Mul'], add node = ['/model.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.1/act/Sigmoid', '/model.1/act/Mul'], add node = ['/model.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.2/cv1/act/Sigmoid', '/model.2/cv1/act/Mul'], add node = ['/model.2/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.2/m.0/cv1/act/Sigmoid', '/model.2/m.0/cv1/act/Mul'], add node = ['/model.2/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.2/m.0/cv2/act/Sigmoid', '/model.2/m.0/cv2/act/Mul'], add node = ['/model.2/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.2/cv2/act/Sigmoid', '/model.2/cv2/act/Mul'], add node = ['/model.2/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.3/act/Sigmoid', '/model.3/act/Mul'], add node = ['/model.3/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/cv1/act/Sigmoid', '/model.4/cv1/act/Mul'], add node = ['/model.4/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/m.0/cv1/act/Sigmoid', '/model.4/m.0/cv1/act/Mul'], add node = ['/model.4/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/m.0/cv2/act/Sigmoid', '/model.4/m.0/cv2/act/Mul'], add node = ['/model.4/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/m.1/cv1/act/Sigmoid', '/model.4/m.1/cv1/act/Mul'], add node = ['/model.4/m.1/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/m.1/cv2/act/Sigmoid', '/model.4/m.1/cv2/act/Mul'], add node = ['/model.4/m.1/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.4/cv2/act/Sigmoid', '/model.4/cv2/act/Mul'], add node = ['/model.4/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.5/act/Sigmoid', '/model.5/act/Mul'], add node = ['/model.5/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/cv1/act/Sigmoid', '/model.6/cv1/act/Mul'], add node = ['/model.6/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/m.0/cv1/act/Sigmoid', '/model.6/m.0/cv1/act/Mul'], add node = ['/model.6/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/m.0/cv2/act/Sigmoid', '/model.6/m.0/cv2/act/Mul'], add node = ['/model.6/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/m.1/cv1/act/Sigmoid', '/model.6/m.1/cv1/act/Mul'], add node = ['/model.6/m.1/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/m.1/cv2/act/Sigmoid', '/model.6/m.1/cv2/act/Mul'], add node = ['/model.6/m.1/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.6/cv2/act/Sigmoid', '/model.6/cv2/act/Mul'], add node = ['/model.6/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.7/act/Sigmoid', '/model.7/act/Mul'], add node = ['/model.7/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.8/cv1/act/Sigmoid', '/model.8/cv1/act/Mul'], add node = ['/model.8/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.8/m.0/cv1/act/Sigmoid', '/model.8/m.0/cv1/act/Mul'], add node = ['/model.8/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.8/m.0/cv2/act/Sigmoid', '/model.8/m.0/cv2/act/Mul'], add node = ['/model.8/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.8/cv2/act/Sigmoid', '/model.8/cv2/act/Mul'], add node = ['/model.8/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.9/cv1/act/Sigmoid', '/model.9/cv1/act/Mul'], add node = ['/model.9/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.9/cv2/act/Sigmoid', '/model.9/cv2/act/Mul'], add node = ['/model.9/cv2/act/Mul_2exswish']
+D     fuse_concat_conv: remove node = ['/model.11/Concat', '/model.12/cv1/conv/Conv'], add node = ['/model.10/Resize_output_0_conv', '/model.6/cv2/act/Mul_output_0_conv', '/model.10/Resize_output_0_conv_add']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.12/cv1/act/Sigmoid', '/model.12/cv1/act/Mul'], add node = ['/model.12/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.12/m.0/cv1/act/Sigmoid', '/model.12/m.0/cv1/act/Mul'], add node = ['/model.12/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.12/m.0/cv2/act/Sigmoid', '/model.12/m.0/cv2/act/Mul'], add node = ['/model.12/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.12/cv2/act/Sigmoid', '/model.12/cv2/act/Mul'], add node = ['/model.12/cv2/act/Mul_2exswish']
+D     fuse_concat_conv: remove node = ['/model.14/Concat', '/model.15/cv1/conv/Conv'], add node = ['/model.13/Resize_output_0_conv', '/model.4/cv2/act/Mul_output_0_conv', '/model.13/Resize_output_0_conv_add']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.15/cv1/act/Sigmoid', '/model.15/cv1/act/Mul'], add node = ['/model.15/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.15/m.0/cv1/act/Sigmoid', '/model.15/m.0/cv1/act/Mul'], add node = ['/model.15/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.15/m.0/cv2/act/Sigmoid', '/model.15/m.0/cv2/act/Mul'], add node = ['/model.15/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.15/cv2/act/Sigmoid', '/model.15/cv2/act/Mul'], add node = ['/model.15/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.16/act/Sigmoid', '/model.16/act/Mul'], add node = ['/model.16/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.18/cv1/act/Sigmoid', '/model.18/cv1/act/Mul'], add node = ['/model.18/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.18/m.0/cv1/act/Sigmoid', '/model.18/m.0/cv1/act/Mul'], add node = ['/model.18/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.18/m.0/cv2/act/Sigmoid', '/model.18/m.0/cv2/act/Mul'], add node = ['/model.18/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.18/cv2/act/Sigmoid', '/model.18/cv2/act/Mul'], add node = ['/model.18/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.19/act/Sigmoid', '/model.19/act/Mul'], add node = ['/model.19/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.21/cv1/act/Sigmoid', '/model.21/cv1/act/Mul'], add node = ['/model.21/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.21/m.0/cv1/act/Sigmoid', '/model.21/m.0/cv1/act/Mul'], add node = ['/model.21/m.0/cv1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.21/m.0/cv2/act/Sigmoid', '/model.21/m.0/cv2/act/Mul'], add node = ['/model.21/m.0/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.21/cv2/act/Sigmoid', '/model.21/cv2/act/Mul'], add node = ['/model.21/cv2/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.0/cv2.0.0/act/Sigmoid', '/model.22/cv2.0/cv2.0.0/act/Mul'], add node = ['/model.22/cv2.0/cv2.0.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.0/cv2.0.1/act/Sigmoid', '/model.22/cv2.0/cv2.0.1/act/Mul'], add node = ['/model.22/cv2.0/cv2.0.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.0/cv3.0.0/act/Sigmoid', '/model.22/cv3.0/cv3.0.0/act/Mul'], add node = ['/model.22/cv3.0/cv3.0.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.0/cv3.0.1/act/Sigmoid', '/model.22/cv3.0/cv3.0.1/act/Mul'], add node = ['/model.22/cv3.0/cv3.0.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.1/cv2.1.0/act/Sigmoid', '/model.22/cv2.1/cv2.1.0/act/Mul'], add node = ['/model.22/cv2.1/cv2.1.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.1/cv2.1.1/act/Sigmoid', '/model.22/cv2.1/cv2.1.1/act/Mul'], add node = ['/model.22/cv2.1/cv2.1.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.1/cv3.1.0/act/Sigmoid', '/model.22/cv3.1/cv3.1.0/act/Mul'], add node = ['/model.22/cv3.1/cv3.1.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.1/cv3.1.1/act/Sigmoid', '/model.22/cv3.1/cv3.1.1/act/Mul'], add node = ['/model.22/cv3.1/cv3.1.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.2/cv2.2.0/act/Sigmoid', '/model.22/cv2.2/cv2.2.0/act/Mul'], add node = ['/model.22/cv2.2/cv2.2.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv2.2/cv2.2.1/act/Sigmoid', '/model.22/cv2.2/cv2.2.1/act/Mul'], add node = ['/model.22/cv2.2/cv2.2.1/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.2/cv3.2.0/act/Sigmoid', '/model.22/cv3.2/cv3.2.0/act/Mul'], add node = ['/model.22/cv3.2/cv3.2.0/act/Mul_2exswish']
+D     fuse_sigmoid_mul_to_exswish: remove node = ['/model.22/cv3.2/cv3.2.1/act/Sigmoid', '/model.22/cv3.2/cv3.2.1/act/Mul'], add node = ['/model.22/cv3.2/cv3.2.1/act/Mul_2exswish']
+D     convert_reduce_sum_to_conv: remove node = ['/model.22/ReduceSum'], add node = ['/model.22/ReduceSum_2conv']
+D     convert_reduce_sum_to_conv: remove node = ['/model.22/ReduceSum_1'], add node = ['/model.22/ReduceSum_1_2conv']
+D     convert_reduce_sum_to_conv: remove node = ['/model.22/ReduceSum_2'], add node = ['/model.22/ReduceSum_2_2conv']
+D     fold_constant ...
+D     fold_constant done.
+D fuse_ops done.
+D 
+[1;33mW[0m [1;33mbuild: found outlier value, this may affect quantization accuracy
+                        const name                        abs_mean    abs_std     outlier value
+                        model.0.conv.weight               2.44        2.47        -17.494     
+                        model.22.cv3.0.1.conv.weight      0.18        0.20        -11.216     
+                        model.22.cv3.1.1.conv.weight      0.12        0.19        13.361, 13.317
+                        model.22.cv3.2.1.conv.weight      0.09        0.14        -10.215     [0m
+D sparse_weight ...
+D sparse_weight done.
+D 
+I Quantize calibration include 32 samples.
+
+I GraphPreparing :   0%|                                                    | 0/163 [00:00<?, ?it/s]
+I GraphPreparing : 100%|████████████████████████████████████████| 163/163 [00:00<00:00, 9083.04it/s]
+
+I Quantizating :   0%|                                                      | 0/163 [00:00<?, ?it/s]
+I Quantizating :   1%|▎                                             | 1/163 [00:00<01:33,  1.73it/s]
+I Quantizating :   1%|▌                                             | 2/163 [00:02<04:15,  1.59s/it]
+I Quantizating :   2%|▊                                             | 3/163 [00:03<02:43,  1.02s/it]
+I Quantizating :   2%|█▏                                            | 4/163 [00:04<02:58,  1.12s/it]
+I Quantizating :   3%|█▍                                            | 5/163 [00:04<02:06,  1.25it/s]
+I Quantizating :   4%|█▋                                            | 6/163 [00:05<02:17,  1.14it/s]
+I Quantizating :   5%|██▎                                           | 8/163 [00:05<01:17,  2.01it/s]
+I Quantizating :   6%|██▌                                           | 9/163 [00:06<01:14,  2.07it/s]
+I Quantizating :   6%|██▊                                          | 10/163 [00:06<01:05,  2.32it/s]
+I Quantizating :   7%|███                                          | 11/163 [00:07<01:04,  2.37it/s]
+I Quantizating :   9%|███▊                                         | 14/163 [00:07<00:34,  4.31it/s]
+I Quantizating :   9%|████▏                                        | 15/163 [00:07<00:45,  3.25it/s]
+I Quantizating :  10%|████▍                                        | 16/163 [00:08<00:49,  2.98it/s]
+I Quantizating :  10%|████▋                                        | 17/163 [00:08<00:43,  3.36it/s]
+I Quantizating :  12%|█████▏                                       | 19/163 [00:08<00:31,  4.54it/s]
+I Quantizating :  13%|█████▊                                       | 21/163 [00:08<00:23,  5.93it/s]
+I Quantizating :  14%|██████▎                                      | 23/163 [00:09<00:19,  7.04it/s]
+I Quantizating :  16%|███████▏                                     | 26/163 [00:09<00:15,  8.59it/s]
+I Quantizating :  17%|███████▋                                     | 28/163 [00:09<00:14,  9.05it/s]
+I Quantizating :  19%|████████▌                                    | 31/163 [00:09<00:10, 12.15it/s]
+I Quantizating :  20%|█████████                                    | 33/163 [00:09<00:11, 11.04it/s]
+I Quantizating :  21%|█████████▋                                   | 35/163 [00:10<00:13,  9.47it/s]
+I Quantizating :  23%|██████████▏                                  | 37/163 [00:10<00:11, 10.97it/s]
+I Quantizating :  24%|██████████▊                                  | 39/163 [00:10<00:09, 12.45it/s]
+I Quantizating :  25%|███████████▎                                 | 41/163 [00:10<00:10, 11.94it/s]
+I Quantizating :  26%|███████████▊                                 | 43/163 [00:10<00:12,  9.51it/s]
+I Quantizating :  28%|████████████▍                                | 45/163 [00:11<00:11, 10.08it/s]
+I Quantizating :  29%|████████████▉                                | 47/163 [00:11<00:11,  9.74it/s]
+I Quantizating :  31%|██████████████                               | 51/163 [00:11<00:09, 12.36it/s]
+I Quantizating :  33%|██████████████▋                              | 53/163 [00:11<00:08, 13.10it/s]
+I Quantizating :  34%|███████████████▏                             | 55/163 [00:11<00:09, 11.35it/s]
+I Quantizating :  36%|████████████████▎                            | 59/163 [00:12<00:07, 13.17it/s]
+I Quantizating :  37%|████████████████▊                            | 61/163 [00:12<00:07, 13.82it/s]
+I Quantizating :  40%|█████████████████▉                           | 65/163 [00:12<00:05, 18.62it/s]
+I Quantizating :  45%|████████████████████▏                        | 73/163 [00:12<00:03, 26.46it/s]
+I Quantizating :  47%|████████████████████▉                        | 76/163 [00:12<00:03, 25.03it/s]
+I Quantizating :  49%|██████████████████████                       | 80/163 [00:12<00:03, 23.49it/s]
+I Quantizating :  51%|██████████████████████▉                      | 83/163 [00:13<00:03, 20.54it/s]
+I Quantizating :  53%|███████████████████████▋                     | 86/163 [00:13<00:03, 20.28it/s]
+I Quantizating :  55%|████████████████████████▌                    | 89/163 [00:13<00:03, 19.39it/s]
+I Quantizating :  56%|█████████████████████████                    | 91/163 [00:13<00:03, 18.71it/s]
+I Quantizating :  57%|█████████████████████████▋                   | 93/163 [00:13<00:04, 16.21it/s]
+I Quantizating :  58%|██████████████████████████▏                  | 95/163 [00:13<00:04, 14.59it/s]
+I Quantizating :  60%|██████████████████████████▊                  | 97/163 [00:13<00:04, 15.10it/s]
+I Quantizating :  61%|███████████████████████████▎                 | 99/163 [00:14<00:05, 12.70it/s]
+I Quantizating :  63%|███████████████████████████▌                | 102/163 [00:14<00:04, 15.12it/s]
+I Quantizating :  64%|████████████████████████████▎               | 105/163 [00:14<00:03, 15.65it/s]
+I Quantizating :  66%|████████████████████████████▉               | 107/163 [00:14<00:03, 15.33it/s]
+I Quantizating :  67%|█████████████████████████████▋              | 110/163 [00:14<00:02, 17.76it/s]
+I Quantizating :  69%|██████████████████████████████▏             | 112/163 [00:14<00:03, 15.92it/s]
+I Quantizating :  71%|███████████████████████████████▎            | 116/163 [00:15<00:02, 20.38it/s]
+I Quantizating :  73%|████████████████████████████████            | 119/163 [00:15<00:02, 21.37it/s]
+I Quantizating :  75%|████████████████████████████████▉           | 122/163 [00:15<00:01, 22.01it/s]
+I Quantizating :  77%|█████████████████████████████████▋          | 125/163 [00:15<00:03, 11.71it/s]
+I Quantizating :  78%|██████████████████████████████████▎         | 127/163 [00:16<00:04,  7.87it/s]
+I Quantizating :  79%|██████████████████████████████████▊         | 129/163 [00:16<00:03,  8.58it/s]
+I Quantizating :  80%|███████████████████████████████████▎        | 131/163 [00:17<00:05,  5.70it/s]
+I Quantizating :  81%|███████████████████████████████████▋        | 132/163 [00:17<00:07,  3.96it/s]
+I Quantizating :  82%|███████████████████████████████████▉        | 133/163 [00:18<00:06,  4.29it/s]
+I Quantizating :  83%|████████████████████████████████████▍       | 135/163 [00:18<00:04,  5.68it/s]
+I Quantizating :  85%|█████████████████████████████████████▎      | 138/163 [00:18<00:03,  7.40it/s]
+I Quantizating :  86%|█████████████████████████████████████▊      | 140/163 [00:18<00:02,  8.15it/s]
+I Quantizating :  87%|██████████████████████████████████████▎     | 142/163 [00:18<00:02,  9.56it/s]
+I Quantizating :  88%|██████████████████████████████████████▊     | 144/163 [00:19<00:03,  5.44it/s]
+I Quantizating :  89%|███████████████████████████████████████▏    | 145/163 [00:19<00:03,  4.84it/s]
+I Quantizating :  90%|███████████████████████████████████████▋    | 147/163 [00:19<00:02,  6.31it/s]
+I Quantizating :  93%|████████████████████████████████████████▊   | 151/163 [00:20<00:01,  9.04it/s]
+I Quantizating :  96%|██████████████████████████████████████████  | 156/163 [00:20<00:00, 11.01it/s]
+I Quantizating :  97%|██████████████████████████████████████████▋ | 158/163 [00:20<00:00, 12.08it/s]
+I Quantizating : 100%|████████████████████████████████████████████| 163/163 [00:20<00:00,  7.90it/s]
+D 
+D quant_optimizer ...
+D quant_optimizer results:
+D     adjust_relu: ['/model.22/Clip_2', '/model.22/Clip_1', '/model.22/Clip']
+D     adjust_tanh_sigmoid: ['/model.22/Sigmoid_2', '/model.22/Sigmoid_1', '/model.22/Sigmoid']
+D     adjust_no_change_node: ['/model.9/m_2/MaxPool', '/model.9/m_1/MaxPool', '/model.9/m/MaxPool']
+D quant_optimizer done.
+D 
+[1;33mW[0m [1;33mbuild: The default input dtype of 'images' is changed from 'float32' to 'int8' in rknn model for performance!
+                       Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '318' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of 'onnx::ReduceSum_326' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '331' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '338' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of 'onnx::ReduceSum_346' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '350' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '357' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of 'onnx::ReduceSum_365' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mbuild: The default output dtype of '369' is changed from 'float32' to 'int8' in rknn model for performance!
+                      Please take care of this change when deploy rknn model with Runtime API![0m
+[1;33mW[0m [1;33mSet temperate env rknn_compute_order=WidthFirst[0m
+compress=0, global_fuse=1, safe_fuse=0, output_optimize=1, op_group_sram_opt=0, op_group_nbuf_opt=0, enable_flash_attention=0, conv_eltwise_activation_fuse=1, enable_rnn_loop=1, memory_plan_strategy=BestFit, enable_core0_only_mode=0, disable_first_conv=0
+I rknn building ...
+I RKNN: [14:12:17.716] compress = 0, conv_eltwise_activation_fuse = 1, global_fuse = 1, multi-core-model-mode = 7, output_optimize = 1, layout_match = 1, enable_argb_group = 0, op_group_sram_opt = 0, enable_flash_attention = 0, op_group_nbuf_opt = 0, safe_fuse = 0, enable_core0_only_mode = 0, disable_first_conv = 0
+I RKNN: librknnc version: 2.5.0 (74ea630ce@2026-09-29T14:54:20)
+D RKNN: [14:12:17.842] RKNN is invoked
+W RKNN: [14:12:18.250] Model initializer tensor data is empty, name: /model.10/Constant_1_output_0
+W RKNN: [14:12:18.250] Model initializer tensor data is empty, name: /model.13/Constant_1_output_0
+D RKNN: [14:12:18.259] >>>>>> start: rknn::RKNNExtractCustomOpAttrs
+D RKNN: [14:12:18.260] <<<<<<<< end: rknn::RKNNExtractCustomOpAttrs
+D RKNN: [14:12:18.260] >>>>>> start: rknn::RKNNSetOpTargetPass
+D RKNN: [14:12:18.260] <<<<<<<< end: rknn::RKNNSetOpTargetPass
+D RKNN: [14:12:18.260] >>>>>> start: rknn::RKNNBindNorm
+D RKNN: [14:12:18.260] <<<<<<<< end: rknn::RKNNBindNorm
+D RKNN: [14:12:18.261] >>>>>> start: rknn::RKNNEliminateQATDataConvert
+D RKNN: [14:12:18.261] <<<<<<<< end: rknn::RKNNEliminateQATDataConvert
+D RKNN: [14:12:18.261] >>>>>> start: rknn::RKNNConcatBypassPre
+D RKNN: [14:12:18.261] <<<<<<<< end: rknn::RKNNConcatBypassPre
+D RKNN: [14:12:18.261] >>>>>> start: rknn::RKNNConvStrideFixPass
+D RKNN: [14:12:18.261] <<<<<<<< end: rknn::RKNNConvStrideFixPass
+D RKNN: [14:12:18.261] >>>>>> start: rknn::RKNNTileGroupConv
+D RKNN: [14:12:18.261] <<<<<<<< end: rknn::RKNNTileGroupConv
+D RKNN: [14:12:18.261] >>>>>> start: rknn::RKNNAddConvBias
+D RKNN: [14:12:18.262] <<<<<<<< end: rknn::RKNNAddConvBias
+D RKNN: [14:12:18.262] >>>>>> start: rknn::RKNNTileChannel
+D RKNN: [14:12:18.262] <<<<<<<< end: rknn::RKNNTileChannel
+D RKNN: [14:12:18.262] >>>>>> start: rknn::RKNNDuplicateWeightPass
+D RKNN: [14:12:18.262] <<<<<<<< end: rknn::RKNNDuplicateWeightPass
+D RKNN: [14:12:18.262] >>>>>> start: rknn::RKNNInitRNNConst
+D RKNN: [14:12:18.262] <<<<<<<< end: rknn::RKNNInitRNNConst
+D RKNN: [14:12:18.262] >>>>>> start: rknn::RKNNPerChannelPrep
+D RKNN: [14:12:18.262] <<<<<<<< end: rknn::RKNNPerChannelPrep
+D RKNN: [14:12:18.262] >>>>>> start: rknn::RKNNReplaceConstantTensorPass
+D RKNN: [14:12:18.263] <<<<<<<< end: rknn::RKNNReplaceConstantTensorPass
+D RKNN: [14:12:18.263] >>>>>> start: rknn::RKNNBnQuant
+D RKNN: [14:12:18.263] <<<<<<<< end: rknn::RKNNBnQuant
+D RKNN: [14:12:18.263] >>>>>> start: rknn::RKNNFuseOptimizerPass
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNFuseOptimizerPass
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNTurnAutoPad
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNTurnAutoPad
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNInitCastConst
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNInitCastConst
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNMultiSurfacePass
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNMultiSurfacePass
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNSubgraphManager
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNSubgraphManager
+D RKNN: [14:12:18.308] >>>>>> start: OpEmit
+D RKNN: [14:12:18.308] <<<<<<<< end: OpEmit
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNAddFirstConv
+D RKNN: [14:12:18.308] <<<<<<<< end: rknn::RKNNAddFirstConv
+D RKNN: [14:12:18.308] >>>>>> start: rknn::RKNNTilingPass
+D RKNN: [14:12:18.309] <<<<<<<< end: rknn::RKNNTilingPass
+D RKNN: [14:12:18.309] >>>>>> start: rknn::RKNNLayoutMatchPass
+D RKNN: [14:12:18.310] <<<<<<<< end: rknn::RKNNLayoutMatchPass
+D RKNN: [14:12:18.310] >>>>>> start: rknn::RKNNAddSecondaryNode
+D RKNN: [14:12:18.311] <<<<<<<< end: rknn::RKNNAddSecondaryNode
+D RKNN: [14:12:18.311] >>>>>> start: rknn::RKNNAllocateConvCachePass
+D RKNN: [14:12:18.311] <<<<<<<< end: rknn::RKNNAllocateConvCachePass
+D RKNN: [14:12:18.311] >>>>>> start: OpEmit
+D RKNN: [14:12:18.346] <<<<<<<< end: OpEmit
+D RKNN: [14:12:18.346] >>>>>> start: rknn::RKNNSubGraphMemoryPlanPass
+D RKNN: [14:12:18.346] <<<<<<<< end: rknn::RKNNSubGraphMemoryPlanPass
+D RKNN: [14:12:18.346] >>>>>> start: rknn::RKNNProfileAnalysisPass
+D RKNN: [14:12:18.346] <<<<<<<< end: rknn::RKNNProfileAnalysisPass
+D RKNN: [14:12:18.348] >>>>>> start: rknn::RKNNOperatorIdGenPass
+D RKNN: [14:12:18.348] <<<<<<<< end: rknn::RKNNOperatorIdGenPass
+D RKNN: [14:12:18.348] >>>>>> start: rknn::RKNNWeightTransposePass
+W RKNN: [14:12:18.431] Warning: Tensor /model.2/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.2/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.4/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.4/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.6/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.6/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.8/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.8/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.12/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.12/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.15/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.15/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.18/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.18/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.21/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.21/Split_split need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.10/Constant_output_0 need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.10/Constant_1_output_0 need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.13/Constant_output_0 need parameter qtype, type is set to float16 by default!
+W RKNN: [14:12:18.431] Warning: Tensor /model.13/Constant_1_output_0 need parameter qtype, type is set to float16 by default!
+D RKNN: [14:12:18.434] <<<<<<<< end: rknn::RKNNWeightTransposePass
+D RKNN: [14:12:18.434] >>>>>> start: rknn::RKNNCPUWeightTransposePass
+D RKNN: [14:12:18.434] <<<<<<<< end: rknn::RKNNCPUWeightTransposePass
+D RKNN: [14:12:18.434] >>>>>> start: rknn::RKNNModelBuildPass
+D RKNN: [14:12:18.478] <<<<<<<< end: rknn::RKNNModelBuildPass
+D RKNN: [14:12:18.478] >>>>>> start: rknn::RKNNModelRegCmdbuildPass
+D RKNN: [14:12:18.492] --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.492]                                                         Network Layer Information Table                                                      
+D RKNN: [14:12:18.492] --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.492] ID   OpType             DataType Target InputShape                               OutputShape            Cycles(DDR/NPU/Total)    RW(KB)       FullName        
+D RKNN: [14:12:18.492] --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.492] 0    InputOperator      INT8     CPU    \                                        (1,3,640,640)          0/0/0                    0            InputOperator:images
+D RKNN: [14:12:18.492] 1    ConvExSwish        INT8     NPU    (1,3,640,640),(16,3,3,3),(16)            (1,16,320,320)         121323/921600/921600     1202         Conv:/model.0/conv/Conv
+D RKNN: [14:12:18.492] 2    ConvExSwish        INT8     NPU    (1,16,320,320),(32,16,3,3),(32)          (1,32,160,160)         104104/230400/230400     1604         Conv:/model.1/conv/Conv
+D RKNN: [14:12:18.492] 3    ConvExSwish        INT8     NPU    (1,32,160,160),(32,32,1,1),(32)          (1,32,160,160)         69320/102400/102400      801          Conv:/model.2/cv1/conv/Conv
+D RKNN: [14:12:18.492] 4    Split              INT8     NPU    (1,32,160,160),(2)                       (1,16,160,160),...     0/0/0                    800          Split:/model.2/Split
+D RKNN: [14:12:18.492] 5    ConvExSwish        INT8     NPU    (1,16,160,160),(16,16,3,3),(16)          (1,16,160,160)         34741/230400/230400      402          Conv:/model.2/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 6    ConvExSwish        INT8     NPU    (1,16,160,160),(16,16,3,3),(16)          (1,16,160,160)         34741/230400/230400      402          Conv:/model.2/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 7    Add                INT8     NPU    (1,16,160,160),(1,16,160,160)            (1,16,160,160)         0/0/0                    800          Add:/model.2/m.0/Add
+D RKNN: [14:12:18.492] 8    Concat             INT8     NPU    (1,16,160,160),(1,16,160,160),...        (1,48,160,160)         0/0/0                    1200         Concat:/model.2/Concat
+D RKNN: [14:12:18.492] 9    ConvExSwish        INT8     NPU    (1,48,160,160),(32,48,1,1),(32)          (1,32,160,160)         86658/102400/102400      1201         Conv:/model.2/cv2/conv/Conv
+D RKNN: [14:12:18.492] 10   ConvExSwish        INT8     NPU    (1,32,160,160),(64,32,3,3),(64)          (1,64,80,80)           52750/115200/115200      818          Conv:/model.3/conv/Conv
+D RKNN: [14:12:18.492] 11   ConvExSwish        INT8     NPU    (1,64,80,80),(64,64,1,1),(64)            (1,64,80,80)           34828/51200/51200        404          Conv:/model.4/cv1/conv/Conv
+D RKNN: [14:12:18.492] 12   Split              INT8     NPU    (1,64,80,80),(2)                         (1,32,80,80),...       0/0/0                    400          Split:/model.4/Split
+D RKNN: [14:12:18.492] 13   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.4/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 14   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.4/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 15   Add                INT8     NPU    (1,32,80,80),(1,32,80,80)                (1,32,80,80)           0/0/0                    400          Add:/model.4/m.0/Add
+D RKNN: [14:12:18.492] 16   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.4/m.1/cv1/conv/Conv
+D RKNN: [14:12:18.492] 17   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.4/m.1/cv2/conv/Conv
+D RKNN: [14:12:18.492] 18   Add                INT8     NPU    (1,32,80,80),(1,32,80,80)                (1,32,80,80)           0/0/0                    400          Add:/model.4/m.1/Add
+D RKNN: [14:12:18.492] 19   Concat             INT8     NPU    (1,32,80,80),(1,32,80,80),...            (1,128,80,80)          0/0/0                    800          Concat:/model.4/Concat
+D RKNN: [14:12:18.492] 20   ConvExSwish        INT8     NPU    (1,128,80,80),(64,128,1,1),(64)          (1,64,80,80)           52317/51200/52317        808          Conv:/model.4/cv2/conv/Conv
+D RKNN: [14:12:18.492] 21   ConvExSwish        INT8     NPU    (1,64,80,80),(128,64,3,3),(128)          (1,128,40,40)          29135/115200/115200      473          Conv:/model.5/conv/Conv
+D RKNN: [14:12:18.492] 22   ConvExSwish        INT8     NPU    (1,128,40,40),(128,128,1,1),(128)        (1,128,40,40)          18053/25600/25600        217          Conv:/model.6/cv1/conv/Conv
+D RKNN: [14:12:18.492] 23   Split              INT8     NPU    (1,128,40,40),(2)                        (1,64,40,40),...       0/0/0                    200          Split:/model.6/Split
+D RKNN: [14:12:18.492] 24   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.6/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 25   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.6/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 26   Add                INT8     NPU    (1,64,40,40),(1,64,40,40)                (1,64,40,40)           0/0/0                    200          Add:/model.6/m.0/Add
+D RKNN: [14:12:18.492] 27   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.6/m.1/cv1/conv/Conv
+D RKNN: [14:12:18.492] 28   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.6/m.1/cv2/conv/Conv
+D RKNN: [14:12:18.492] 29   Add                INT8     NPU    (1,64,40,40),(1,64,40,40)                (1,64,40,40)           0/0/0                    200          Add:/model.6/m.1/Add
+D RKNN: [14:12:18.492] 30   Concat             INT8     NPU    (1,64,40,40),(1,64,40,40),...            (1,256,40,40)          0/0/0                    400          Concat:/model.6/Concat
+D RKNN: [14:12:18.492] 31   ConvExSwish        INT8     NPU    (1,256,40,40),(128,256,1,1),(128)        (1,128,40,40)          27404/51200/51200        433          Conv:/model.6/cv2/conv/Conv
+D RKNN: [14:12:18.492] 32   ConvExSwish        INT8     NPU    (1,128,40,40),(256,128,3,3),(256)        (1,256,20,20)          25542/115200/115200      490          Conv:/model.7/conv/Conv
+D RKNN: [14:12:18.492] 33   ConvExSwish        INT8     NPU    (1,256,20,20),(256,256,1,1),(256)        (1,256,20,20)          11516/25600/25600        166          Conv:/model.8/cv1/conv/Conv
+D RKNN: [14:12:18.492] 34   Split              INT8     NPU    (1,256,20,20),(2)                        (1,128,20,20),...      0/0/0                    100          Split:/model.8/Split
+D RKNN: [14:12:18.492] 35   ConvExSwish        INT8     NPU    (1,128,20,20),(128,128,3,3),(128)        (1,128,20,20)          10607/57600/57600        195          Conv:/model.8/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 36   ConvExSwish        INT8     NPU    (1,128,20,20),(128,128,3,3),(128)        (1,128,20,20)          10607/57600/57600        195          Conv:/model.8/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 37   Add                INT8     NPU    (1,128,20,20),(1,128,20,20)              (1,128,20,20)          0/0/0                    100          Add:/model.8/m.0/Add
+D RKNN: [14:12:18.492] 38   Concat             INT8     NPU    (1,128,20,20),(1,128,20,20),...          (1,384,20,20)          0/0/0                    150          Concat:/model.8/Concat
+D RKNN: [14:12:18.492] 39   ConvExSwish        INT8     NPU    (1,384,20,20),(256,384,1,1),(256)        (1,256,20,20)          15066/38400/38400        248          Conv:/model.8/cv2/conv/Conv
+D RKNN: [14:12:18.492] 40   ConvExSwish        INT8     NPU    (1,256,20,20),(128,256,1,1),(128)        (1,128,20,20)          7923/12800/12800         133          Conv:/model.9/cv1/conv/Conv
+D RKNN: [14:12:18.492] 41   MaxPool            INT8     NPU    (1,128,20,20)                            (1,128,20,20)          0/0/0                    50           MaxPool:/model.9/m/MaxPool
+D RKNN: [14:12:18.492] 42   MaxPool            INT8     NPU    (1,128,20,20)                            (1,128,20,20)          0/0/0                    50           MaxPool:/model.9/m_1/MaxPool
+D RKNN: [14:12:18.492] 43   MaxPool            INT8     NPU    (1,128,20,20)                            (1,128,20,20)          0/0/0                    50           MaxPool:/model.9/m_2/MaxPool
+D RKNN: [14:12:18.492] 44   Concat             INT8     NPU    (1,128,20,20),(1,128,20,20),...          (1,512,20,20)          0/0/0                    200          Concat:/model.9/Concat
+D RKNN: [14:12:18.492] 45   ConvExSwish        INT8     NPU    (1,512,20,20),(256,512,1,1),(256)        (1,256,20,20)          18616/51200/51200        330          Conv:/model.9/cv2/conv/Conv
+D RKNN: [14:12:18.492] 46   Resize             INT8     NPU    (1,256,20,20),(0),(4)                    (1,256,40,40)          0/0/0                    100          Resize:/model.10/Resize
+D RKNN: [14:12:18.492] 47   Conv               INT8     NPU    (1,256,40,40),(128,256,1,1),(128)        (1,128,40,40)          27404/51200/51200        433          Conv:/model.10/Resize_output_0_conv
+D RKNN: [14:12:18.492] 48   ConvAdd            INT8     NPU    (1,128,40,40),(128,128,1,1),(128),...    (1,128,40,40)          26711/25600/26711        417          Conv:/model.6/cv2/act/Mul_output_0_conv_ConvAdd
+D RKNN: [14:12:18.492] 49   exSwish            INT8     NPU    (1,128,40,40)                            (1,128,40,40)          0/0/0                    200          exSwish:/model.12/cv1/act/Mul_2exswish
+D RKNN: [14:12:18.492] 50   Split              INT8     NPU    (1,128,40,40),(2)                        (1,64,40,40),...       0/0/0                    200          Split:/model.12/Split
+D RKNN: [14:12:18.492] 51   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.12/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 52   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.12/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 53   Concat             INT8     NPU    (1,64,40,40),(1,64,40,40),...            (1,192,40,40)          0/0/0                    300          Concat:/model.12/Concat
+D RKNN: [14:12:18.492] 54   ConvExSwish        INT8     NPU    (1,192,40,40),(128,192,1,1),(128)        (1,128,40,40)          22728/38400/38400        325          Conv:/model.12/cv2/conv/Conv
+D RKNN: [14:12:18.492] 55   Resize             INT8     NPU    (1,128,40,40),(0),(4)                    (1,128,80,80)          0/0/0                    200          Resize:/model.13/Resize
+D RKNN: [14:12:18.492] 56   Conv               INT8     NPU    (1,128,80,80),(64,128,1,1),(64)          (1,64,80,80)           52317/51200/52317        808          Conv:/model.13/Resize_output_0_conv
+D RKNN: [14:12:18.492] 57   ConvAdd            INT8     NPU    (1,64,80,80),(64,64,1,1),(64),...        (1,64,80,80)           52144/51200/52144        804          Conv:/model.4/cv2/act/Mul_output_0_conv_ConvAdd
+D RKNN: [14:12:18.492] 58   exSwish            INT8     NPU    (1,64,80,80)                             (1,64,80,80)           0/0/0                    400          exSwish:/model.15/cv1/act/Mul_2exswish
+D RKNN: [14:12:18.492] 59   Split              INT8     NPU    (1,64,80,80),(2)                         (1,32,80,80),...       0/0/0                    400          Split:/model.15/Split
+D RKNN: [14:12:18.492] 60   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.15/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 61   ConvExSwish        INT8     NPU    (1,32,80,80),(32,32,3,3),(32)            (1,32,80,80)           17717/57600/57600        209          Conv:/model.15/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 62   Concat             INT8     NPU    (1,32,80,80),(1,32,80,80),...            (1,96,80,80)           0/0/0                    600          Concat:/model.15/Concat
+D RKNN: [14:12:18.492] 63   ConvExSwish        INT8     NPU    (1,96,80,80),(64,96,1,1),(64)            (1,64,80,80)           43573/51200/51200        606          Conv:/model.15/cv2/conv/Conv
+D RKNN: [14:12:18.492] 64   ConvExSwish        INT8     NPU    (1,64,80,80),(64,64,3,3),(64)            (1,64,40,40)           23226/57600/57600        436          Conv:/model.16/conv/Conv
+D RKNN: [14:12:18.492] 65   Concat             INT8     NPU    (1,64,40,40),(1,128,40,40)               (1,192,40,40)          0/0/0                    300          Concat:/model.17/Concat
+D RKNN: [14:12:18.492] 66   ConvExSwish        INT8     NPU    (1,64,80,80),(64,64,3,3),(64)            (1,64,80,80)           36213/230400/230400      436          Conv:/model.22/cv2.0/cv2.0.0/conv/Conv
+D RKNN: [14:12:18.492] 67   ConvExSwish        INT8     NPU    (1,64,80,80),(80,64,3,3),(80)            (1,80,80,80)           40943/345600/345600      445          Conv:/model.22/cv3.0/cv3.0.0/conv/Conv
+D RKNN: [14:12:18.492] 68   ConvExSwish        INT8     NPU    (1,192,40,40),(128,192,1,1),(128)        (1,128,40,40)          22728/38400/38400        325          Conv:/model.18/cv1/conv/Conv
+D RKNN: [14:12:18.492] 69   Split              INT8     NPU    (1,128,40,40),(2)                        (1,64,40,40),...       0/0/0                    200          Split:/model.18/Split
+D RKNN: [14:12:18.492] 70   ConvExSwish        INT8     NPU    (1,64,80,80),(64,64,3,3),(64)            (1,64,80,80)           36213/230400/230400      436          Conv:/model.22/cv2.0/cv2.0.1/conv/Conv
+D RKNN: [14:12:18.492] 71   Conv               INT8     NPU    (1,64,80,80),(64,64,1,1),(64)            (1,64,80,80)           34828/51200/51200        404          Conv:/model.22/cv2.0/cv2.0.2/Conv
+D RKNN: [14:12:18.492] 72   OutputOperator     INT8     CPU    (1,64,80,80)                             \                      0/0/0                    400          OutputOperator:318
+D RKNN: [14:12:18.492] 73   ConvExSwish        INT8     NPU    (1,80,80,80),(80,80,3,3),(80)            (1,80,80,80)           45759/518400/518400      557          Conv:/model.22/cv3.0/cv3.0.1/conv/Conv
+D RKNN: [14:12:18.492] 74   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.18/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 75   ConvSigmoid        INT8     NPU    (1,80,80,80),(80,80,1,1),(80)            (1,80,80,80)           47923/76800/76800        507          Conv:/model.22/cv3.0/cv3.0.2/Conv
+D RKNN: [14:12:18.492] 76   OutputOperator     INT8     CPU    (1,80,80,80)                             \                      0/0/0                    600          OutputOperator:onnx::ReduceSum_326
+D RKNN: [14:12:18.492] 77   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.18/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 78   Concat             INT8     NPU    (1,64,40,40),(1,64,40,40),...            (1,192,40,40)          0/0/0                    300          Concat:/model.18/Concat
+D RKNN: [14:12:18.492] 79   ConvClip           INT8     NPU    (1,80,80,80),(1,80,1,1),(1)              (1,1,80,80)            34642/25600/34642        600          Conv:/model.22/ReduceSum_2conv
+D RKNN: [14:12:18.492] 80   OutputOperator     INT8     CPU    (1,1,80,80)                              \                      0/0/0                    200          OutputOperator:331
+D RKNN: [14:12:18.492] 81   ConvExSwish        INT8     NPU    (1,192,40,40),(128,192,1,1),(128)        (1,128,40,40)          22728/38400/38400        325          Conv:/model.18/cv2/conv/Conv
+D RKNN: [14:12:18.492] 82   ConvExSwish        INT8     NPU    (1,128,40,40),(128,128,3,3),(128)        (1,128,20,20)          17100/57600/57600        345          Conv:/model.19/conv/Conv
+D RKNN: [14:12:18.492] 83   Concat             INT8     NPU    (1,128,20,20),(1,256,20,20)              (1,384,20,20)          0/0/0                    150          Concat:/model.20/Concat
+D RKNN: [14:12:18.492] 84   ConvExSwish        INT8     NPU    (1,128,40,40),(64,128,3,3),(64)          (1,64,40,40)           16126/115200/115200      272          Conv:/model.22/cv2.1/cv2.1.0/conv/Conv
+D RKNN: [14:12:18.492] 85   ConvExSwish        INT8     NPU    (1,128,40,40),(80,128,3,3),(80)          (1,80,40,40)           17999/172800/172800      290          Conv:/model.22/cv3.1/cv3.1.0/conv/Conv
+D RKNN: [14:12:18.492] 86   ConvExSwish        INT8     NPU    (1,384,20,20),(256,384,1,1),(256)        (1,256,20,20)          15066/38400/38400        248          Conv:/model.21/cv1/conv/Conv
+D RKNN: [14:12:18.492] 87   Split              INT8     NPU    (1,256,20,20),(2)                        (1,128,20,20),...      0/0/0                    100          Split:/model.21/Split
+D RKNN: [14:12:18.492] 88   ConvExSwish        INT8     NPU    (1,64,40,40),(64,64,3,3),(64)            (1,64,40,40)           10239/57600/57600        136          Conv:/model.22/cv2.1/cv2.1.1/conv/Conv
+D RKNN: [14:12:18.492] 89   Conv               INT8     NPU    (1,64,40,40),(64,64,1,1),(64)            (1,64,40,40)           8853/12800/12800         104          Conv:/model.22/cv2.1/cv2.1.2/Conv
+D RKNN: [14:12:18.492] 90   OutputOperator     INT8     CPU    (1,64,40,40)                             \                      0/0/0                    100          OutputOperator:338
+D RKNN: [14:12:18.492] 91   ConvExSwish        INT8     NPU    (1,80,40,40),(80,80,3,3),(80)            (1,80,40,40)           13291/129600/129600      182          Conv:/model.22/cv3.1/cv3.1.1/conv/Conv
+D RKNN: [14:12:18.492] 92   ConvExSwish        INT8     NPU    (1,128,20,20),(128,128,3,3),(128)        (1,128,20,20)          10607/57600/57600        195          Conv:/model.21/m.0/cv1/conv/Conv
+D RKNN: [14:12:18.492] 93   ConvSigmoid        INT8     NPU    (1,80,40,40),(80,80,1,1),(80)            (1,80,40,40)           12208/19200/19200        132          Conv:/model.22/cv3.1/cv3.1.2/Conv
+D RKNN: [14:12:18.492] 94   OutputOperator     INT8     CPU    (1,80,40,40)                             \                      0/0/0                    150          OutputOperator:onnx::ReduceSum_346
+D RKNN: [14:12:18.492] 95   ConvExSwish        INT8     NPU    (1,128,20,20),(128,128,3,3),(128)        (1,128,20,20)          10607/57600/57600        195          Conv:/model.21/m.0/cv2/conv/Conv
+D RKNN: [14:12:18.492] 96   Concat             INT8     NPU    (1,128,20,20),(1,128,20,20),...          (1,384,20,20)          0/0/0                    150          Concat:/model.21/Concat
+D RKNN: [14:12:18.492] 97   ConvClip           INT8     NPU    (1,80,40,40),(1,80,1,1),(1)              (1,1,40,40)            8667/6400/8667           150          Conv:/model.22/ReduceSum_1_2conv
+D RKNN: [14:12:18.492] 98   OutputOperator     INT8     CPU    (1,1,40,40)                              \                      0/0/0                    50           OutputOperator:350
+D RKNN: [14:12:18.492] 99   ConvExSwish        INT8     NPU    (1,384,20,20),(256,384,1,1),(256)        (1,256,20,20)          15066/38400/38400        248          Conv:/model.21/cv2/conv/Conv
+D RKNN: [14:12:18.492] 100  ConvExSwish        INT8     NPU    (1,256,20,20),(64,256,3,3),(64)          (1,64,20,20)           11667/57600/57600        244          Conv:/model.22/cv2.2/cv2.2.0/conv/Conv
+D RKNN: [14:12:18.492] 101  ConvExSwish        INT8     NPU    (1,256,20,20),(80,256,3,3),(80)          (1,80,20,20)           13507/86400/86400        280          Conv:/model.22/cv3.2/cv3.2.0/conv/Conv
+D RKNN: [14:12:18.492] 102  ConvExSwish        INT8     NPU    (1,64,20,20),(64,64,3,3),(64)            (1,64,20,20)           3745/14400/14400         61           Conv:/model.22/cv2.2/cv2.2.1/conv/Conv
+D RKNN: [14:12:18.492] 103  Conv               INT8     NPU    (1,64,20,20),(64,64,1,1),(64)            (1,64,20,20)           2360/3200/3200           29           Conv:/model.22/cv2.2/cv2.2.2/Conv
+D RKNN: [14:12:18.492] 104  OutputOperator     INT8     CPU    (1,64,20,20)                             \                      0/0/0                    25           OutputOperator:357
+D RKNN: [14:12:18.492] 105  ConvExSwish        INT8     NPU    (1,80,20,20),(80,80,3,3),(80)            (1,80,20,20)           5174/32400/32400         88           Conv:/model.22/cv3.2/cv3.2.1/conv/Conv
+D RKNN: [14:12:18.492] 106  ConvSigmoid        INT8     NPU    (1,80,20,20),(80,80,1,1),(80)            (1,80,20,20)           3280/4800/4800           38           Conv:/model.22/cv3.2/cv3.2.2/Conv
+D RKNN: [14:12:18.492] 107  OutputOperator     INT8     CPU    (1,80,20,20)                             \                      0/0/0                    37           OutputOperator:onnx::ReduceSum_365
+D RKNN: [14:12:18.492] 108  ConvClip           INT8     NPU    (1,80,20,20),(1,80,1,1),(1)              (1,1,20,20)            2174/1600/2174           37           Conv:/model.22/ReduceSum_2_2conv
+D RKNN: [14:12:18.492] 109  OutputOperator     INT8     CPU    (1,1,20,20)                              \                      0/0/0                    12           OutputOperator:369
+D RKNN: [14:12:18.492] --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.492] <<<<<<<< end: rknn::RKNNModelRegCmdbuildPass
+D RKNN: [14:12:18.492] >>>>>> start: rknn::RKNNModelExportPass
+D RKNN: [14:12:18.492] Export RKNN model to /tmp/tmpbq2jzi8j/check.rknn
+D RKNN: [14:12:18.500] <<<<<<<< end: rknn::RKNNModelExportPass
+D RKNN: [14:12:18.500] >>>>>> start: rknn::RKNNMemStatisticsPass
+D RKNN: [14:12:18.502] -------------------------------------------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.502]                                                   Feature Tensor Information Table                                           
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] ID  User           Tensor                                     DataType  DataFormat   OrigShape      NativeShape      |     [Start       End)       Size
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] 1   ConvExSwish    images                                     INT8      NC1HWC2      (1,3,640,640)  (1,1,640,640,3)  | 0x00000000 0x0012c000 0x0012c000
+D RKNN: [14:12:18.502] 2   ConvExSwish    /model.0/act/Mul_output_0                  INT8      NC1HWC2      (1,16,320,320) (1,2,320,320,16) | 0x0012c000*0x0044c000 0x00320000
+D RKNN: [14:12:18.502] 3   ConvExSwish    /model.1/act/Mul_output_0                  INT8      NC1HWC2      (1,32,160,160) (1,2,160,160,16) | 0x00000000 0x000c8000 0x000c8000
+D RKNN: [14:12:18.502] 4   Split          /model.2/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,32,160,160) (1,2,160,160,16) | 0x000c8000 0x00190000 0x000c8000
+D RKNN: [14:12:18.502] 5   ConvExSwish    /model.2/Split_output_1                    INT8      NC1HWC2      (1,16,160,160) (1,1,160,160,16) | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 6   ConvExSwish    /model.2/m.0/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,16,160,160) (1,2,160,160,16) | 0x000c8000 0x00190000 0x000c8000
+D RKNN: [14:12:18.502] 7   Add            /model.2/Split_output_1                    INT8      NC1HWC2      (1,16,160,160) (1,1,160,160,16) | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 7   Add            /model.2/m.0/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,16,160,160) (1,2,160,160,16) | 0x00190000 0x00258000 0x000c8000
+D RKNN: [14:12:18.502] 8   Concat         /model.2/Split_output_0                    INT8      NC1HWC2      (1,16,160,160) (1,1,160,160,16) | 0x00064000 0x000c8000 0x00064000
+D RKNN: [14:12:18.502] 8   Concat         /model.2/Split_output_1                    INT8      NC1HWC2      (1,16,160,160) (1,1,160,160,16) | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 8   Concat         /model.2/m.0/Add_output_0                  INT8      NC1HWC2      (1,16,160,160) (1,1,160,160,16) | 0x000c8000 0x0012c000 0x00064000
+D RKNN: [14:12:18.502] 9   ConvExSwish    /model.2/Concat_output_0                   INT8      NC1HWC2      (1,48,160,160) (1,3,160,160,16) | 0x0012c000 0x00258000 0x0012c000
+D RKNN: [14:12:18.502] 10  ConvExSwish    /model.2/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,32,160,160) (1,2,160,160,16) | 0x00000000 0x000c8000 0x000c8000
+D RKNN: [14:12:18.502] 11  ConvExSwish    /model.3/act/Mul_output_0                  INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x000c8000 0x0012c000 0x00064000
+D RKNN: [14:12:18.502] 12  Split          /model.4/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 13  ConvExSwish    /model.4/Split_output_1                    INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00096000 0x000c8000 0x00032000
+D RKNN: [14:12:18.502] 14  ConvExSwish    /model.4/m.0/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 15  Add            /model.4/Split_output_1                    INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00096000 0x000c8000 0x00032000
+D RKNN: [14:12:18.502] 15  Add            /model.4/m.0/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 16  ConvExSwish    /model.4/m.0/Add_output_0                  INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 17  ConvExSwish    /model.4/m.1/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 18  Add            /model.4/m.0/Add_output_0                  INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 18  Add            /model.4/m.1/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x000c8000 0x000fa000 0x00032000
+D RKNN: [14:12:18.502] 19  Concat         /model.4/Split_output_0                    INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 19  Concat         /model.4/Split_output_1                    INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00096000 0x000c8000 0x00032000
+D RKNN: [14:12:18.502] 19  Concat         /model.4/m.0/Add_output_0                  INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 19  Concat         /model.4/m.1/Add_output_0                  INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 20  ConvExSwish    /model.4/Concat_output_0                   INT8      NC1HWC2      (1,128,80,80)  (1,8,80,80,16)   | 0x000c8000 0x00190000 0x000c8000
+D RKNN: [14:12:18.502] 21  ConvExSwish    /model.4/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 22  ConvExSwish    /model.5/act/Mul_output_0                  INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 23  Split          /model.6/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00096000 0x000c8000 0x00032000
+D RKNN: [14:12:18.502] 24  ConvExSwish    /model.6/Split_output_1                    INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00064000 0x0007d000 0x00019000
+D RKNN: [14:12:18.502] 25  ConvExSwish    /model.6/m.0/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 26  Add            /model.6/Split_output_1                    INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00064000 0x0007d000 0x00019000
+D RKNN: [14:12:18.502] 26  Add            /model.6/m.0/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 27  ConvExSwish    /model.6/m.0/Add_output_0                  INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 28  ConvExSwish    /model.6/m.1/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 29  Add            /model.6/m.0/Add_output_0                  INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 29  Add            /model.6/m.1/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000c8000 0x000e1000 0x00019000
+D RKNN: [14:12:18.502] 30  Concat         /model.6/Split_output_0                    INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x0007d000 0x00096000 0x00019000
+D RKNN: [14:12:18.502] 30  Concat         /model.6/Split_output_1                    INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00064000 0x0007d000 0x00019000
+D RKNN: [14:12:18.502] 30  Concat         /model.6/m.0/Add_output_0                  INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 30  Concat         /model.6/m.1/Add_output_0                  INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 31  ConvExSwish    /model.6/Concat_output_0                   INT8      NC1HWC2      (1,256,40,40)  (1,16,40,40,16)  | 0x000c8000 0x0012c000 0x00064000
+D RKNN: [14:12:18.502] 32  ConvExSwish    /model.6/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 33  ConvExSwish    /model.7/act/Mul_output_0                  INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 34  Split          /model.8/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 35  ConvExSwish    /model.8/Split_output_1                    INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000a2800 0x000af000 0x0000c800
+D RKNN: [14:12:18.502] 36  ConvExSwish    /model.8/m.0/cv1/act/Mul_output_0          INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000af000 0x000bb800 0x0000c800
+D RKNN: [14:12:18.502] 37  Add            /model.8/Split_output_1                    INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000a2800 0x000af000 0x0000c800
+D RKNN: [14:12:18.502] 37  Add            /model.8/m.0/cv2/act/Mul_output_0          INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000bb800 0x000c8000 0x0000c800
+D RKNN: [14:12:18.502] 38  Concat         /model.8/Split_output_0                    INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x00096000 0x000a2800 0x0000c800
+D RKNN: [14:12:18.502] 38  Concat         /model.8/Split_output_1                    INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000a2800 0x000af000 0x0000c800
+D RKNN: [14:12:18.502] 38  Concat         /model.8/m.0/Add_output_0                  INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000af000 0x000bb800 0x0000c800
+D RKNN: [14:12:18.502] 39  ConvExSwish    /model.8/Concat_output_0                   INT8      NC1HWC2      (1,384,20,20)  (1,24,20,20,16)  | 0x000bb800 0x000e1000 0x00025800
+D RKNN: [14:12:18.502] 40  ConvExSwish    /model.8/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 41  MaxPool        /model.9/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000af000 0x000bb800 0x0000c800
+D RKNN: [14:12:18.502] 42  MaxPool        /model.9/m/MaxPool_output_0                INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x00096000 0x000a2800 0x0000c800
+D RKNN: [14:12:18.502] 43  MaxPool        /model.9/m_1/MaxPool_output_0              INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000a2800 0x000af000 0x0000c800
+D RKNN: [14:12:18.502] 44  Concat         /model.9/cv1/act/Mul_output_0              INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000af000 0x000bb800 0x0000c800
+D RKNN: [14:12:18.502] 44  Concat         /model.9/m/MaxPool_output_0                INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x00096000 0x000a2800 0x0000c800
+D RKNN: [14:12:18.502] 44  Concat         /model.9/m_1/MaxPool_output_0              INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000a2800 0x000af000 0x0000c800
+D RKNN: [14:12:18.502] 44  Concat         /model.9/m_2/MaxPool_output_0              INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000bb800 0x000c8000 0x0000c800
+D RKNN: [14:12:18.502] 45  ConvExSwish    /model.9/Concat_output_0                   INT8      NC1HWC2      (1,512,20,20)  (1,32,20,20,16)  | 0x000c8000 0x000fa000 0x00032000
+D RKNN: [14:12:18.502] 46  Resize         /model.9/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 47  Conv           /model.10/Resize_output_0                  INT8      NC1HWC2      (1,256,40,40)  (1,16,40,40,16)  | 0x000af040 0x00113040 0x00064000
+D RKNN: [14:12:18.502] 48  ConvAdd        /model.6/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 48  ConvAdd        /model.10/Resize_output_0_conv             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00113040 0x00145040 0x00032000
+D RKNN: [14:12:18.502] 49  exSwish        /model.12/cv1/conv/Conv_output_0           INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x000af000 0x000e1000 0x00032000
+D RKNN: [14:12:18.502] 50  Split          /model.12/cv1/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,32,40,40,16)  | 0x000e1000 0x001a9000 0x000c8000
+D RKNN: [14:12:18.502] 51  ConvExSwish    /model.12/Split_output_1                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00064000 0x0007d000 0x00019000
+D RKNN: [14:12:18.502] 52  ConvExSwish    /model.12/m.0/cv1/act/Mul_output_0         INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 53  Concat         /model.12/Split_output_0                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x0007d000 0x00096000 0x00019000
+D RKNN: [14:12:18.502] 53  Concat         /model.12/Split_output_1                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00064000 0x0007d000 0x00019000
+D RKNN: [14:12:18.502] 53  Concat         /model.12/m.0/cv2/act/Mul_output_0         INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000c8000 0x000e1000 0x00019000
+D RKNN: [14:12:18.502] 54  ConvExSwish    /model.12/Concat_output_0                  INT8      NC1HWC2      (1,192,40,40)  (1,12,40,40,16)  | 0x000e1000 0x0012c000 0x0004b000
+D RKNN: [14:12:18.502] 55  Resize         /model.12/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 56  Conv           /model.13/Resize_output_0                  INT8      NC1HWC2      (1,128,80,80)  (1,8,80,80,16)   | 0x000af040 0x00177040 0x000c8000
+D RKNN: [14:12:18.502] 57  ConvAdd        /model.4/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 57  ConvAdd        /model.13/Resize_output_0_conv             INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00177040 0x001db040 0x00064000
+D RKNN: [14:12:18.502] 58  exSwish        /model.15/cv1/conv/Conv_output_0           INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x000af000 0x00113000 0x00064000
+D RKNN: [14:12:18.502] 59  Split          /model.15/cv1/act/Mul_output_0             INT8      NC1HWC2      (1,64,80,80)   (1,16,80,80,16)  | 0x00113000 0x002a3000 0x00190000
+D RKNN: [14:12:18.502] 60  ConvExSwish    /model.15/Split_output_1                   INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 61  ConvExSwish    /model.15/m.0/cv1/act/Mul_output_0         INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x000af000 0x000e1000 0x00032000
+D RKNN: [14:12:18.502] 62  Concat         /model.15/Split_output_0                   INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 62  Concat         /model.15/Split_output_1                   INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 62  Concat         /model.15/m.0/cv2/act/Mul_output_0         INT8      NC1HWC2      (1,32,80,80)   (1,2,80,80,16)   | 0x000e1000 0x00113000 0x00032000
+D RKNN: [14:12:18.502] 63  ConvExSwish    /model.15/Concat_output_0                  INT8      NC1HWC2      (1,96,80,80)   (1,6,80,80,16)   | 0x00113000 0x001a9000 0x00096000
+D RKNN: [14:12:18.502] 64  ConvExSwish    /model.15/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 65  Concat         /model.16/act/Mul_output_0                 INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000af000 0x000c8000 0x00019000
+D RKNN: [14:12:18.502] 65  Concat         /model.12/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00064000 0x00096000 0x00032000
+D RKNN: [14:12:18.502] 66  ConvExSwish    /model.15/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 67  ConvExSwish    /model.15/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00000000 0x00064000 0x00064000
+D RKNN: [14:12:18.502] 68  ConvExSwish    /model.17/Concat_output_0                  INT8      NC1HWC2      (1,192,40,40)  (1,12,40,40,16)  | 0x000c8000 0x00113000 0x0004b000
+D RKNN: [14:12:18.502] 69  Split          /model.18/cv1/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 70  ConvExSwish    /model.22/cv2.0/cv2.0.0/act/Mul_output_0   INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00113000 0x00177000 0x00064000
+D RKNN: [14:12:18.502] 71  Conv           /model.22/cv2.0/cv2.0.1/act/Mul_output_0   INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x000af000 0x00113000 0x00064000
+D RKNN: [14:12:18.502] 72  OutputOperator 318                                        INT8      NC1HWC2      (1,64,80,80)   (1,4,80,80,16)   | 0x00113000 0x00177000 0x00064000
+D RKNN: [14:12:18.502] 73  ConvExSwish    /model.22/cv3.0/cv3.0.0/act/Mul_output_0   INT8      NC1HWC2      (1,80,80,80)   (1,6,80,80,16)   | 0x00177000 0x0020d000 0x00096000
+D RKNN: [14:12:18.502] 74  ConvExSwish    /model.18/Split_output_1                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00032000 0x0004b000 0x00019000
+D RKNN: [14:12:18.502] 75  ConvSigmoid    /model.22/cv3.0/cv3.0.1/act/Mul_output_0   INT8      NC1HWC2      (1,80,80,80)   (1,6,80,80,16)   | 0x0020d000 0x002a3000 0x00096000
+D RKNN: [14:12:18.502] 76  OutputOperator onnx::ReduceSum_326                        INT8      NC1HWC2      (1,80,80,80)   (1,6,80,80,16)   | 0x00177000 0x0020d000 0x00096000
+D RKNN: [14:12:18.502] 77  ConvExSwish    /model.18/m.0/cv1/act/Mul_output_0         INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00000000 0x00019000 0x00019000
+D RKNN: [14:12:18.502] 78  Concat         /model.18/Split_output_0                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x0004b000 0x00064000 0x00019000
+D RKNN: [14:12:18.502] 78  Concat         /model.18/Split_output_1                   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00032000 0x0004b000 0x00019000
+D RKNN: [14:12:18.502] 78  Concat         /model.18/m.0/cv2/act/Mul_output_0         INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00019000 0x00032000 0x00019000
+D RKNN: [14:12:18.502] 79  ConvClip       onnx::ReduceSum_326                        INT8      NC1HWC2      (1,80,80,80)   (1,6,80,80,16)   | 0x00177000 0x0020d000 0x00096000
+D RKNN: [14:12:18.502] 80  OutputOperator 331                                        INT8      NC1HWC2      (1,1,80,80)    (1,2,80,80,16)   | 0x00000000 0x00032000 0x00032000
+D RKNN: [14:12:18.502] 81  ConvExSwish    /model.18/Concat_output_0                  INT8      NC1HWC2      (1,192,40,40)  (1,12,40,40,16)  | 0x000af000 0x000fa000 0x0004b000
+D RKNN: [14:12:18.502] 82  ConvExSwish    /model.18/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 83  Concat         /model.19/act/Mul_output_0                 INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x00064000 0x00070800 0x0000c800
+D RKNN: [14:12:18.502] 83  Concat         /model.9/cv2/act/Mul_output_0              INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 84  ConvExSwish    /model.18/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 85  ConvExSwish    /model.18/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,128,40,40)  (1,8,40,40,16)   | 0x00032000 0x00064000 0x00032000
+D RKNN: [14:12:18.502] 86  ConvExSwish    /model.20/Concat_output_0                  INT8      NC1HWC2      (1,384,20,20)  (1,24,20,20,16)  | 0x00070800 0x00096000 0x00025800
+D RKNN: [14:12:18.502] 87  Split          /model.21/cv1/act/Mul_output_0             INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x00032000 0x0004b000 0x00019000
+D RKNN: [14:12:18.502] 88  ConvExSwish    /model.22/cv2.1/cv2.1.0/act/Mul_output_0   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00096000 0x000af000 0x00019000
+D RKNN: [14:12:18.502] 89  Conv           /model.22/cv2.1/cv2.1.1/act/Mul_output_0   INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x000ed800 0x00106800 0x00019000
+D RKNN: [14:12:18.502] 90  OutputOperator 338                                        INT8      NC1HWC2      (1,64,40,40)   (1,4,40,40,16)   | 0x00032000 0x0004b000 0x00019000
+D RKNN: [14:12:18.502] 91  ConvExSwish    /model.22/cv3.1/cv3.1.0/act/Mul_output_0   INT8      NC1HWC2      (1,80,40,40)   (1,6,40,40,16)   | 0x000af000 0x000d4800 0x00025800
+D RKNN: [14:12:18.502] 92  ConvExSwish    /model.21/Split_output_1                   INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000e1000 0x000ed800 0x0000c800
+D RKNN: [14:12:18.502] 93  ConvSigmoid    /model.22/cv3.1/cv3.1.1/act/Mul_output_0   INT8      NC1HWC2      (1,80,40,40)   (1,6,40,40,16)   | 0x000ed800 0x00113000 0x00025800
+D RKNN: [14:12:18.502] 94  OutputOperator onnx::ReduceSum_346                        INT8      NC1HWC2      (1,80,40,40)   (1,6,40,40,16)   | 0x00057800 0x0007d000 0x00025800
+D RKNN: [14:12:18.502] 95  ConvExSwish    /model.21/m.0/cv1/act/Mul_output_0         INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x0004b000 0x00057800 0x0000c800
+D RKNN: [14:12:18.502] 96  Concat         /model.21/Split_output_0                   INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000d4800 0x000e1000 0x0000c800
+D RKNN: [14:12:18.502] 96  Concat         /model.21/Split_output_1                   INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000e1000 0x000ed800 0x0000c800
+D RKNN: [14:12:18.502] 96  Concat         /model.21/m.0/cv2/act/Mul_output_0         INT8      NC1HWC2      (1,128,20,20)  (1,8,20,20,16)   | 0x000ed800 0x000fa000 0x0000c800
+D RKNN: [14:12:18.502] 97  ConvClip       onnx::ReduceSum_346                        INT8      NC1HWC2      (1,80,40,40)   (1,6,40,40,16)   | 0x00057800 0x0007d000 0x00025800
+D RKNN: [14:12:18.502] 98  OutputOperator 350                                        INT8      NC1HWC2      (1,1,40,40)    (1,2,40,40,16)   | 0x0004b000 0x00057800 0x0000c800
+D RKNN: [14:12:18.502] 99  ConvExSwish    /model.21/Concat_output_0                  INT8      NC1HWC2      (1,384,20,20)  (1,24,20,20,16)  | 0x0007d000 0x000a2800 0x00025800
+D RKNN: [14:12:18.502] 100 ConvExSwish    /model.21/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x000a2800 0x000bb800 0x00019000
+D RKNN: [14:12:18.502] 101 ConvExSwish    /model.21/cv2/act/Mul_output_0             INT8      NC1HWC2      (1,256,20,20)  (1,16,20,20,16)  | 0x000a2800 0x000bb800 0x00019000
+D RKNN: [14:12:18.502] 102 ConvExSwish    /model.22/cv2.2/cv2.2.0/act/Mul_output_0   INT8      NC1HWC2      (1,64,20,20)   (1,4,20,20,16)   | 0x0007d000 0x00083400 0x00006400
+D RKNN: [14:12:18.502] 103 Conv           /model.22/cv2.2/cv2.2.1/act/Mul_output_0   INT8      NC1HWC2      (1,64,20,20)   (1,4,20,20,16)   | 0x0008ca00 0x00092e00 0x00006400
+D RKNN: [14:12:18.502] 104 OutputOperator 357                                        INT8      NC1HWC2      (1,64,20,20)   (1,4,20,20,16)   | 0x0007d000 0x00083400 0x00006400
+D RKNN: [14:12:18.502] 105 ConvExSwish    /model.22/cv3.2/cv3.2.0/act/Mul_output_0   INT8      NC1HWC2      (1,80,20,20)   (1,6,20,20,16)   | 0x00083400 0x0008ca00 0x00009600
+D RKNN: [14:12:18.502] 106 ConvSigmoid    /model.22/cv3.2/cv3.2.1/act/Mul_output_0   INT8      NC1HWC2      (1,80,20,20)   (1,6,20,20,16)   | 0x0008ca00 0x00096000 0x00009600
+D RKNN: [14:12:18.502] 107 OutputOperator onnx::ReduceSum_365                        INT8      NC1HWC2      (1,80,20,20)   (1,6,20,20,16)   | 0x00083400 0x0008ca00 0x00009600
+D RKNN: [14:12:18.502] 108 ConvClip       onnx::ReduceSum_365                        INT8      NC1HWC2      (1,80,20,20)   (1,6,20,20,16)   | 0x00083400 0x0008ca00 0x00009600
+D RKNN: [14:12:18.502] 109 OutputOperator 369                                        INT8      NC1HWC2      (1,1,20,20)    (1,2,20,20,16)   | 0x0008ca00 0x0008fc00 0x00003200
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] -------------------------------------------------------------------------------------------------------------------
+D RKNN: [14:12:18.502]                                       Const Tensor Information Table                           
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] ID  User        Tensor                                   DataType  OrigShape     |     [Start       End)       Size
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] 1   ConvExSwish model.0.conv.weight                      INT8      (16,3,3,3)    | 0x00000000 0x00000900 0x00000900
+D RKNN: [14:12:18.502] 1   ConvExSwish model.0.conv.bias                        INT32     (16)          | 0x00000900 0x00000a00 0x00000100
+D RKNN: [14:12:18.502] 2   ConvExSwish model.1.conv.weight                      INT8      (32,16,3,3)   | 0x00000a00 0x00001c00 0x00001200
+D RKNN: [14:12:18.502] 2   ConvExSwish model.1.conv.bias                        INT32     (32)          | 0x00001c00 0x00001d00 0x00000100
+D RKNN: [14:12:18.502] 3   ConvExSwish model.2.cv1.conv.weight                  INT8      (32,32,1,1)   | 0x00001d00 0x00002100 0x00000400
+D RKNN: [14:12:18.502] 3   ConvExSwish model.2.cv1.conv.bias                    INT32     (32)          | 0x00002100 0x00002200 0x00000100
+D RKNN: [14:12:18.502] 4   Split       /model.2/Split_split                     INT64     (2)           | 0x002fcc00 0x002fcc10 0x00000010
+D RKNN: [14:12:18.502] 5   ConvExSwish model.2.m.0.cv1.conv.weight              INT8      (16,16,3,3)   | 0x00002900 0x00003200 0x00000900
+D RKNN: [14:12:18.502] 5   ConvExSwish model.2.m.0.cv1.conv.bias                INT32     (16)          | 0x00003200 0x00003300 0x00000100
+D RKNN: [14:12:18.502] 6   ConvExSwish model.2.m.0.cv2.conv.weight              INT8      (16,16,3,3)   | 0x00003300 0x00003c00 0x00000900
+D RKNN: [14:12:18.502] 6   ConvExSwish model.2.m.0.cv2.conv.bias                INT32     (16)          | 0x00003c00 0x00003d00 0x00000100
+D RKNN: [14:12:18.502] 9   ConvExSwish model.2.cv2.conv.weight                  INT8      (32,48,1,1)   | 0x00002200 0x00002800 0x00000600
+D RKNN: [14:12:18.502] 9   ConvExSwish model.2.cv2.conv.bias                    INT32     (32)          | 0x00002800 0x00002900 0x00000100
+D RKNN: [14:12:18.502] 10  ConvExSwish model.3.conv.weight                      INT8      (64,32,3,3)   | 0x00003d00 0x00008500 0x00004800
+D RKNN: [14:12:18.502] 10  ConvExSwish model.3.conv.bias                        INT32     (64)          | 0x00008500 0x00008700 0x00000200
+D RKNN: [14:12:18.502] 11  ConvExSwish model.4.cv1.conv.weight                  INT8      (64,64,1,1)   | 0x00008700 0x00009700 0x00001000
+D RKNN: [14:12:18.502] 11  ConvExSwish model.4.cv1.conv.bias                    INT32     (64)          | 0x00009700 0x00009900 0x00000200
+D RKNN: [14:12:18.502] 12  Split       /model.4/Split_split                     INT64     (2)           | 0x002fcc40 0x002fcc50 0x00000010
+D RKNN: [14:12:18.502] 13  ConvExSwish model.4.m.0.cv1.conv.weight              INT8      (32,32,3,3)   | 0x0000bb00 0x0000df00 0x00002400
+D RKNN: [14:12:18.502] 13  ConvExSwish model.4.m.0.cv1.conv.bias                INT32     (32)          | 0x0000df00 0x0000e000 0x00000100
+D RKNN: [14:12:18.502] 14  ConvExSwish model.4.m.0.cv2.conv.weight              INT8      (32,32,3,3)   | 0x0000e000 0x00010400 0x00002400
+D RKNN: [14:12:18.502] 14  ConvExSwish model.4.m.0.cv2.conv.bias                INT32     (32)          | 0x00010400 0x00010500 0x00000100
+D RKNN: [14:12:18.502] 16  ConvExSwish model.4.m.1.cv1.conv.weight              INT8      (32,32,3,3)   | 0x00010500 0x00012900 0x00002400
+D RKNN: [14:12:18.502] 16  ConvExSwish model.4.m.1.cv1.conv.bias                INT32     (32)          | 0x00012900 0x00012a00 0x00000100
+D RKNN: [14:12:18.502] 17  ConvExSwish model.4.m.1.cv2.conv.weight              INT8      (32,32,3,3)   | 0x00012a00 0x00014e00 0x00002400
+D RKNN: [14:12:18.502] 17  ConvExSwish model.4.m.1.cv2.conv.bias                INT32     (32)          | 0x00014e00 0x00014f00 0x00000100
+D RKNN: [14:12:18.502] 20  ConvExSwish model.4.cv2.conv.weight                  INT8      (64,128,1,1)  | 0x00009900 0x0000b900 0x00002000
+D RKNN: [14:12:18.502] 20  ConvExSwish model.4.cv2.conv.bias                    INT32     (64)          | 0x0000b900 0x0000bb00 0x00000200
+D RKNN: [14:12:18.502] 21  ConvExSwish model.5.conv.weight                      INT8      (128,64,3,3)  | 0x00014f00 0x00026f00 0x00012000
+D RKNN: [14:12:18.502] 21  ConvExSwish model.5.conv.bias                        INT32     (128)         | 0x00026f00 0x00027300 0x00000400
+D RKNN: [14:12:18.502] 22  ConvExSwish model.6.cv1.conv.weight                  INT8      (128,128,1,1) | 0x00027300 0x0002b300 0x00004000
+D RKNN: [14:12:18.502] 22  ConvExSwish model.6.cv1.conv.bias                    INT32     (128)         | 0x0002b300 0x0002b700 0x00000400
+D RKNN: [14:12:18.502] 23  Split       /model.6/Split_split                     INT64     (2)           | 0x002fcc80 0x002fcc90 0x00000010
+D RKNN: [14:12:18.502] 24  ConvExSwish model.6.m.0.cv1.conv.weight              INT8      (64,64,3,3)   | 0x00033b00 0x0003cb00 0x00009000
+D RKNN: [14:12:18.502] 24  ConvExSwish model.6.m.0.cv1.conv.bias                INT32     (64)          | 0x0003cb00 0x0003cd00 0x00000200
+D RKNN: [14:12:18.502] 25  ConvExSwish model.6.m.0.cv2.conv.weight              INT8      (64,64,3,3)   | 0x0003cd00 0x00045d00 0x00009000
+D RKNN: [14:12:18.502] 25  ConvExSwish model.6.m.0.cv2.conv.bias                INT32     (64)          | 0x00045d00 0x00045f00 0x00000200
+D RKNN: [14:12:18.502] 27  ConvExSwish model.6.m.1.cv1.conv.weight              INT8      (64,64,3,3)   | 0x00045f00 0x0004ef00 0x00009000
+D RKNN: [14:12:18.502] 27  ConvExSwish model.6.m.1.cv1.conv.bias                INT32     (64)          | 0x0004ef00 0x0004f100 0x00000200
+D RKNN: [14:12:18.502] 28  ConvExSwish model.6.m.1.cv2.conv.weight              INT8      (64,64,3,3)   | 0x0004f100 0x00058100 0x00009000
+D RKNN: [14:12:18.502] 28  ConvExSwish model.6.m.1.cv2.conv.bias                INT32     (64)          | 0x00058100 0x00058300 0x00000200
+D RKNN: [14:12:18.502] 31  ConvExSwish model.6.cv2.conv.weight                  INT8      (128,256,1,1) | 0x0002b700 0x00033700 0x00008000
+D RKNN: [14:12:18.502] 31  ConvExSwish model.6.cv2.conv.bias                    INT32     (128)         | 0x00033700 0x00033b00 0x00000400
+D RKNN: [14:12:18.502] 32  ConvExSwish model.7.conv.weight                      INT8      (256,128,3,3) | 0x00058300 0x000a0300 0x00048000
+D RKNN: [14:12:18.502] 32  ConvExSwish model.7.conv.bias                        INT32     (256)         | 0x000a0300 0x000a0b00 0x00000800
+D RKNN: [14:12:18.502] 33  ConvExSwish model.8.cv1.conv.weight                  INT8      (256,256,1,1) | 0x000a0b00 0x000b0b00 0x00010000
+D RKNN: [14:12:18.502] 33  ConvExSwish model.8.cv1.conv.bias                    INT32     (256)         | 0x000b0b00 0x000b1300 0x00000800
+D RKNN: [14:12:18.502] 34  Split       /model.8/Split_split                     INT64     (2)           | 0x002fccc0 0x002fccd0 0x00000010
+D RKNN: [14:12:18.502] 35  ConvExSwish model.8.m.0.cv1.conv.weight              INT8      (128,128,3,3) | 0x000c9b00 0x000edb00 0x00024000
+D RKNN: [14:12:18.502] 35  ConvExSwish model.8.m.0.cv1.conv.bias                INT32     (128)         | 0x000edb00 0x000edf00 0x00000400
+D RKNN: [14:12:18.502] 36  ConvExSwish model.8.m.0.cv2.conv.weight              INT8      (128,128,3,3) | 0x000edf00 0x00111f00 0x00024000
+D RKNN: [14:12:18.502] 36  ConvExSwish model.8.m.0.cv2.conv.bias                INT32     (128)         | 0x00111f00 0x00112300 0x00000400
+D RKNN: [14:12:18.502] 39  ConvExSwish model.8.cv2.conv.weight                  INT8      (256,384,1,1) | 0x000b1300 0x000c9300 0x00018000
+D RKNN: [14:12:18.502] 39  ConvExSwish model.8.cv2.conv.bias                    INT32     (256)         | 0x000c9300 0x000c9b00 0x00000800
+D RKNN: [14:12:18.502] 40  ConvExSwish model.9.cv1.conv.weight                  INT8      (128,256,1,1) | 0x00112300 0x0011a300 0x00008000
+D RKNN: [14:12:18.502] 40  ConvExSwish model.9.cv1.conv.bias                    INT32     (128)         | 0x0011a300 0x0011a700 0x00000400
+D RKNN: [14:12:18.502] 45  ConvExSwish model.9.cv2.conv.weight                  INT8      (256,512,1,1) | 0x0011a700 0x0013a700 0x00020000
+D RKNN: [14:12:18.502] 45  ConvExSwish model.9.cv2.conv.bias                    INT32     (256)         | 0x0013a700 0x0013af00 0x00000800
+D RKNN: [14:12:18.502] 46  Resize      /model.10/Constant_1_output_0            FLOAT     (0)           | 0x002fcf00 0x002fcf00 0x00000000
+D RKNN: [14:12:18.502] 46  Resize      /model.10/Constant_output_0              FLOAT     (4)           | 0x002fce00 0x002fcf00 0x00000100
+D RKNN: [14:12:18.502] 47  Conv        /model.10/Resize_output_0_conv_i1        INT8      (128,256,1,1) | 0x002fd000 0x00305000 0x00008000
+D RKNN: [14:12:18.502] 47  Conv        /model.10/Resize_output_0_conv_i1_bias_0 INT32     (128)         | 0x0030c840 0x0030cc40 0x00000400
+D RKNN: [14:12:18.502] 48  ConvAdd     /model.6/cv2/act/Mul_output_0_conv_i1    INT8      (128,128,1,1) | 0x00305000 0x00309000 0x00004000
+D RKNN: [14:12:18.502] 48  ConvAdd     /model.6/cv2/act/Mul_output_0_conv_i2    INT32     (128)         | 0x00309000 0x00309400 0x00000400
+D RKNN: [14:12:18.502] 50  Split       /model.12/Split_split                    INT64     (2)           | 0x002fcd00 0x002fcd10 0x00000010
+D RKNN: [14:12:18.502] 51  ConvExSwish model.12.m.0.cv1.conv.weight             INT8      (64,64,3,3)   | 0x00141300 0x0014a300 0x00009000
+D RKNN: [14:12:18.502] 51  ConvExSwish model.12.m.0.cv1.conv.bias               INT32     (64)          | 0x0014a300 0x0014a500 0x00000200
+D RKNN: [14:12:18.502] 52  ConvExSwish model.12.m.0.cv2.conv.weight             INT8      (64,64,3,3)   | 0x0014a500 0x00153500 0x00009000
+D RKNN: [14:12:18.502] 52  ConvExSwish model.12.m.0.cv2.conv.bias               INT32     (64)          | 0x00153500 0x00153700 0x00000200
+D RKNN: [14:12:18.502] 54  ConvExSwish model.12.cv2.conv.weight                 INT8      (128,192,1,1) | 0x0013af00 0x00140f00 0x00006000
+D RKNN: [14:12:18.502] 54  ConvExSwish model.12.cv2.conv.bias                   INT32     (128)         | 0x00140f00 0x00141300 0x00000400
+D RKNN: [14:12:18.502] 55  Resize      /model.13/Constant_1_output_0            FLOAT     (0)           | 0x002fd000 0x002fd000 0x00000000
+D RKNN: [14:12:18.502] 55  Resize      /model.13/Constant_output_0              FLOAT     (4)           | 0x002fcf00 0x002fd000 0x00000100
+D RKNN: [14:12:18.502] 56  Conv        /model.13/Resize_output_0_conv_i1        INT8      (64,128,1,1)  | 0x00309400 0x0030b400 0x00002000
+D RKNN: [14:12:18.502] 56  Conv        /model.13/Resize_output_0_conv_i1_bias_0 INT32     (64)          | 0x0030cc40 0x0030ce40 0x00000200
+D RKNN: [14:12:18.502] 57  ConvAdd     /model.4/cv2/act/Mul_output_0_conv_i1    INT8      (64,64,1,1)   | 0x0030b400 0x0030c400 0x00001000
+D RKNN: [14:12:18.502] 57  ConvAdd     /model.4/cv2/act/Mul_output_0_conv_i2    INT32     (64)          | 0x0030c400 0x0030c600 0x00000200
+D RKNN: [14:12:18.502] 59  Split       /model.15/Split_split                    INT64     (2)           | 0x002fcd40 0x002fcd50 0x00000010
+D RKNN: [14:12:18.502] 60  ConvExSwish model.15.m.0.cv1.conv.weight             INT8      (32,32,3,3)   | 0x00155100 0x00157500 0x00002400
+D RKNN: [14:12:18.502] 60  ConvExSwish model.15.m.0.cv1.conv.bias               INT32     (32)          | 0x00157500 0x00157600 0x00000100
+D RKNN: [14:12:18.502] 61  ConvExSwish model.15.m.0.cv2.conv.weight             INT8      (32,32,3,3)   | 0x00157600 0x00159a00 0x00002400
+D RKNN: [14:12:18.502] 61  ConvExSwish model.15.m.0.cv2.conv.bias               INT32     (32)          | 0x00159a00 0x00159b00 0x00000100
+D RKNN: [14:12:18.502] 63  ConvExSwish model.15.cv2.conv.weight                 INT8      (64,96,1,1)   | 0x00153700 0x00154f00 0x00001800
+D RKNN: [14:12:18.502] 63  ConvExSwish model.15.cv2.conv.bias                   INT32     (64)          | 0x00154f00 0x00155100 0x00000200
+D RKNN: [14:12:18.502] 64  ConvExSwish model.16.conv.weight                     INT8      (64,64,3,3)   | 0x00159b00 0x00162b00 0x00009000
+D RKNN: [14:12:18.502] 64  ConvExSwish model.16.conv.bias                       INT32     (64)          | 0x00162b00 0x00162d00 0x00000200
+D RKNN: [14:12:18.502] 66  ConvExSwish model.22.cv2.0.0.conv.weight             INT8      (64,64,3,3)   | 0x0021f500 0x00228500 0x00009000
+D RKNN: [14:12:18.502] 66  ConvExSwish model.22.cv2.0.0.conv.bias               INT32     (64)          | 0x00228500 0x00228700 0x00000200
+D RKNN: [14:12:18.502] 67  ConvExSwish model.22.cv3.0.0.conv.weight             INT8      (80,64,3,3)   | 0x0027d700 0x00288b00 0x0000b400
+D RKNN: [14:12:18.502] 67  ConvExSwish model.22.cv3.0.0.conv.bias               INT32     (80)          | 0x00288b00 0x00288e00 0x00000300
+D RKNN: [14:12:18.502] 68  ConvExSwish model.18.cv1.conv.weight                 INT8      (128,192,1,1) | 0x00162d00 0x00168d00 0x00006000
+D RKNN: [14:12:18.502] 68  ConvExSwish model.18.cv1.conv.bias                   INT32     (128)         | 0x00168d00 0x00169100 0x00000400
+D RKNN: [14:12:18.502] 69  Split       /model.18/Split_split                    INT64     (2)           | 0x002fcd80 0x002fcd90 0x00000010
+D RKNN: [14:12:18.502] 70  ConvExSwish model.22.cv2.0.1.conv.weight             INT8      (64,64,3,3)   | 0x00228700 0x00231700 0x00009000
+D RKNN: [14:12:18.502] 70  ConvExSwish model.22.cv2.0.1.conv.bias               INT32     (64)          | 0x00231700 0x00231900 0x00000200
+D RKNN: [14:12:18.502] 71  Conv        model.22.cv2.0.2.weight                  INT8      (64,64,1,1)   | 0x00231900 0x00232900 0x00001000
+D RKNN: [14:12:18.502] 71  Conv        model.22.cv2.0.2.bias                    INT32     (64)          | 0x00232900 0x00232b00 0x00000200
+D RKNN: [14:12:18.502] 73  ConvExSwish model.22.cv3.0.1.conv.weight             INT8      (80,80,3,3)   | 0x00288e00 0x00296f00 0x0000e100
+D RKNN: [14:12:18.502] 73  ConvExSwish model.22.cv3.0.1.conv.bias               INT32     (80)          | 0x00296f00 0x00297200 0x00000300
+D RKNN: [14:12:18.502] 74  ConvExSwish model.18.m.0.cv1.conv.weight             INT8      (64,64,3,3)   | 0x0016f500 0x00178500 0x00009000
+D RKNN: [14:12:18.502] 74  ConvExSwish model.18.m.0.cv1.conv.bias               INT32     (64)          | 0x00178500 0x00178700 0x00000200
+D RKNN: [14:12:18.502] 75  ConvSigmoid model.22.cv3.0.2.weight                  INT8      (80,80,1,1)   | 0x00297200 0x00298b00 0x00001900
+D RKNN: [14:12:18.502] 75  ConvSigmoid model.22.cv3.0.2.bias                    INT32     (80)          | 0x00298b00 0x00298e00 0x00000300
+D RKNN: [14:12:18.502] 77  ConvExSwish model.18.m.0.cv2.conv.weight             INT8      (64,64,3,3)   | 0x00178700 0x00181700 0x00009000
+D RKNN: [14:12:18.502] 77  ConvExSwish model.18.m.0.cv2.conv.bias               INT32     (64)          | 0x00181700 0x00181900 0x00000200
+D RKNN: [14:12:18.502] 79  ConvClip    /model.22/ReduceSum_2conv_i1             INT8      (1,80,1,1)    | 0x0030c600 0x0030c6a0 0x000000a0
+D RKNN: [14:12:18.502] 79  ConvClip    /model.22/ReduceSum_2conv_i1_bias_0      INT32     (1)           | 0x0030ce40 0x0030cec0 0x00000080
+D RKNN: [14:12:18.502] 81  ConvExSwish model.18.cv2.conv.weight                 INT8      (128,192,1,1) | 0x00169100 0x0016f100 0x00006000
+D RKNN: [14:12:18.502] 81  ConvExSwish model.18.cv2.conv.bias                   INT32     (128)         | 0x0016f100 0x0016f500 0x00000400
+D RKNN: [14:12:18.502] 82  ConvExSwish model.19.conv.weight                     INT8      (128,128,3,3) | 0x00181900 0x001a5900 0x00024000
+D RKNN: [14:12:18.502] 82  ConvExSwish model.19.conv.bias                       INT32     (128)         | 0x001a5900 0x001a5d00 0x00000400
+D RKNN: [14:12:18.502] 84  ConvExSwish model.22.cv2.1.0.conv.weight             INT8      (64,128,3,3)  | 0x00232b00 0x00244b00 0x00012000
+D RKNN: [14:12:18.502] 84  ConvExSwish model.22.cv2.1.0.conv.bias               INT32     (64)          | 0x00244b00 0x00244d00 0x00000200
+D RKNN: [14:12:18.502] 85  ConvExSwish model.22.cv3.1.0.conv.weight             INT8      (80,128,3,3)  | 0x00298e00 0x002af600 0x00016800
+D RKNN: [14:12:18.502] 85  ConvExSwish model.22.cv3.1.0.conv.bias               INT32     (80)          | 0x002af600 0x002af900 0x00000300
+D RKNN: [14:12:18.502] 86  ConvExSwish model.21.cv1.conv.weight                 INT8      (256,384,1,1) | 0x001a5d00 0x001bdd00 0x00018000
+D RKNN: [14:12:18.502] 86  ConvExSwish model.21.cv1.conv.bias                   INT32     (256)         | 0x001bdd00 0x001be500 0x00000800
+D RKNN: [14:12:18.502] 87  Split       /model.21/Split_split                    INT64     (2)           | 0x002fcdc0 0x002fcdd0 0x00000010
+D RKNN: [14:12:18.502] 88  ConvExSwish model.22.cv2.1.1.conv.weight             INT8      (64,64,3,3)   | 0x00244d00 0x0024dd00 0x00009000
+D RKNN: [14:12:18.502] 88  ConvExSwish model.22.cv2.1.1.conv.bias               INT32     (64)          | 0x0024dd00 0x0024df00 0x00000200
+D RKNN: [14:12:18.502] 89  Conv        model.22.cv2.1.2.weight                  INT8      (64,64,1,1)   | 0x0024df00 0x0024ef00 0x00001000
+D RKNN: [14:12:18.502] 89  Conv        model.22.cv2.1.2.bias                    INT32     (64)          | 0x0024ef00 0x0024f100 0x00000200
+D RKNN: [14:12:18.502] 91  ConvExSwish model.22.cv3.1.1.conv.weight             INT8      (80,80,3,3)   | 0x002af900 0x002bda00 0x0000e100
+D RKNN: [14:12:18.502] 91  ConvExSwish model.22.cv3.1.1.conv.bias               INT32     (80)          | 0x002bda00 0x002bdd00 0x00000300
+D RKNN: [14:12:18.502] 92  ConvExSwish model.21.m.0.cv1.conv.weight             INT8      (128,128,3,3) | 0x001d6d00 0x001fad00 0x00024000
+D RKNN: [14:12:18.502] 92  ConvExSwish model.21.m.0.cv1.conv.bias               INT32     (128)         | 0x001fad00 0x001fb100 0x00000400
+D RKNN: [14:12:18.502] 93  ConvSigmoid model.22.cv3.1.2.weight                  INT8      (80,80,1,1)   | 0x002bdd00 0x002bf600 0x0000[1;33mW[0m [1;33mRestore temperate env rknn_compute_order=[0m
+I rknn building done.
+1900
+D RKNN: [14:12:18.502] 93  ConvSigmoid model.22.cv3.1.2.bias                    INT32     (80)          | 0x002bf600 0x002bf900 0x00000300
+D RKNN: [14:12:18.502] 95  ConvExSwish model.21.m.0.cv2.conv.weight             INT8      (128,128,3,3) | 0x001fb100 0x0021f100 0x00024000
+D RKNN: [14:12:18.502] 95  ConvExSwish model.21.m.0.cv2.conv.bias               INT32     (128)         | 0x0021f100 0x0021f500 0x00000400
+D RKNN: [14:12:18.502] 97  ConvClip    /model.22/ReduceSum_1_2conv_i1           INT8      (1,80,1,1)    | 0x0030c6c0 0x0030c760 0x000000a0
+D RKNN: [14:12:18.502] 97  ConvClip    /model.22/ReduceSum_1_2conv_i1_bias_0    INT32     (1)           | 0x0030cec0 0x0030cf40 0x00000080
+D RKNN: [14:12:18.502] 99  ConvExSwish model.21.cv2.conv.weight                 INT8      (256,384,1,1) | 0x001be500 0x001d6500 0x00018000
+D RKNN: [14:12:18.502] 99  ConvExSwish model.21.cv2.conv.bias                   INT32     (256)         | 0x001d6500 0x001d6d00 0x00000800
+D RKNN: [14:12:18.502] 100 ConvExSwish model.22.cv2.2.0.conv.weight             INT8      (64,256,3,3)  | 0x0024f100 0x00273100 0x00024000
+D RKNN: [14:12:18.502] 100 ConvExSwish model.22.cv2.2.0.conv.bias               INT32     (64)          | 0x00273100 0x00273300 0x00000200
+D RKNN: [14:12:18.502] 101 ConvExSwish model.22.cv3.2.0.conv.weight             INT8      (80,256,3,3)  | 0x002bf900 0x002ec900 0x0002d000
+D RKNN: [14:12:18.502] 101 ConvExSwish model.22.cv3.2.0.conv.bias               INT32     (80)          | 0x002ec900 0x002ecc00 0x00000300
+D RKNN: [14:12:18.502] 102 ConvExSwish model.22.cv2.2.1.conv.weight             INT8      (64,64,3,3)   | 0x00273300 0x0027c300 0x00009000
+D RKNN: [14:12:18.502] 102 ConvExSwish model.22.cv2.2.1.conv.bias               INT32     (64)          | 0x0027c300 0x0027c500 0x00000200
+D RKNN: [14:12:18.502] 103 Conv        model.22.cv2.2.2.weight                  INT8      (64,64,1,1)   | 0x0027c500 0x0027d500 0x00001000
+D RKNN: [14:12:18.502] 103 Conv        model.22.cv2.2.2.bias                    INT32     (64)          | 0x0027d500 0x0027d700 0x00000200
+D RKNN: [14:12:18.502] 105 ConvExSwish model.22.cv3.2.1.conv.weight             INT8      (80,80,3,3)   | 0x002ecc00 0x002fad00 0x0000e100
+D RKNN: [14:12:18.502] 105 ConvExSwish model.22.cv3.2.1.conv.bias               INT32     (80)          | 0x002fad00 0x002fb000 0x00000300
+D RKNN: [14:12:18.502] 106 ConvSigmoid model.22.cv3.2.2.weight                  INT8      (80,80,1,1)   | 0x002fb000 0x002fc900 0x00001900
+D RKNN: [14:12:18.502] 106 ConvSigmoid model.22.cv3.2.2.bias                    INT32     (80)          | 0x002fc900 0x002fcc00 0x00000300
+D RKNN: [14:12:18.502] 108 ConvClip    /model.22/ReduceSum_2_2conv_i1           INT8      (1,80,1,1)    | 0x0030c780 0x0030c820 0x000000a0
+D RKNN: [14:12:18.502] 108 ConvClip    /model.22/ReduceSum_2_2conv_i1_bias_0    INT32     (1)           | 0x0030cf40 0x0030cfc0 0x00000080
+D RKNN: [14:12:18.502] ---------------------------------------------------------------------------------+---------------------------------
+D RKNN: [14:12:18.502] ----------------------------------------
+D RKNN: [14:12:18.502] Total Internal Memory Size: 4400KB
+D RKNN: [14:12:18.502] Total Weight Memory Size: 3125.94KB
+D RKNN: [14:12:18.502] ----------------------------------------
+D RKNN: [14:12:18.502] <<<<<<<< end: rknn::RKNNMemStatisticsPass

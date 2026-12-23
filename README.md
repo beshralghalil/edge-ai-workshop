@@ -6,19 +6,56 @@ treatment room. It runs on a Radxa ROCK 5C (Rockchip RK3588S2).
 
 ![ClearRoom](animations/posters/A00_room_monitor.png)
 
-## Get started
+## Way 1: on your own computer (needed for Lecture 7)
 
-You need [git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) and 2.5 GB of disk space. On Windows, do everything inside WSL2 (Ubuntu).
+You need **Python 3.13** ([python.org](https://www.python.org/downloads/); 3.10 to 3.14 work, 3.15 does not yet) and 2 GB of disk space.
+Install before the workshop, it downloads a lot.
 
-```bash
-git clone --depth 1 <address of this repository>
-cd <folder>
-uv sync
-uv run jupyter lab
+1. Green button **Code → Download ZIP**, unpack it into a short path such as `C:\workshop`. (Or `git clone --depth 1` this repository.)
+2. Open a terminal in this folder.
+
+**Windows**
+```
+py -3.13 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\jupyter lab
 ```
 
-Open `notebooks/day1/L1_it_works_on_my_laptop.ipynb` and run the first cell. If a video plays, everything works: videos, models and
-pictures are in the repository, only the Python packages are downloaded. The list of all lectures is in Lecture 1.
+**macOS, Linux**
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/jupyter lab
+```
+
+With [uv](https://docs.astral.sh/uv/) instead of pip: `uv sync`, then `uv run jupyter lab`.
+
+Open `notebooks/day1/L1_it_works_on_my_laptop.ipynb` and run the cells from the top. If a video plays, everything works. Models, videos and
+pictures are already in the folder.
+
+## Way 2: in the browser
+
+Nothing to install, only a Google account: click *Colab*. The first cell of each notebook gets the files (about a minute).
+
+| | Lecture | Open in |
+|---|---|---|
+| 1 | [It works on my laptop](notebooks/day1/L1_it_works_on_my_laptop.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L1_it_works_on_my_laptop.ipynb) |
+| 2 | [Meet the board](notebooks/day1/L2_meet_the_board.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L2_meet_the_board.ipynb) |
+| 3 | [Speaking the NPU's language](notebooks/day1/L3_speaking_the_npus_language.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L3_speaking_the_npus_language.ipynb) |
+| 4 | [Compiling for the chip](notebooks/day1/L4_compiling_for_the_chip.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L4_compiling_for_the_chip.ipynb) |
+| 5 | [Fewer bits](notebooks/day1/L5_fewer_bits.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L5_fewer_bits.ipynb) |
+| 6 | [Running it for real](notebooks/day1/L6_running_it_for_real.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L6_running_it_for_real.ipynb) |
+| 7 | [We challenge you](notebooks/day1/L7_we_challenge_you.ipynb) | needs the board |
+| 8 | [Fast model, slow system](notebooks/day2/L8_fast_model_slow_system.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L8_fast_model_slow_system.ipynb) |
+| 9 | [Camera and preprocessing](notebooks/day2/L9_camera_and_preprocessing.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L9_camera_and_preprocessing.ipynb) |
+| 10 | [From tensors to people](notebooks/day2/L10_from_tensors_to_people.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L10_from_tensors_to_people.ipynb) |
+| 11 | [Doing things at once](notebooks/day2/L11_doing_things_at_once.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L11_doing_things_at_once.ipynb) |
+| 12 | [Memory and concurrency](notebooks/day2/L12_memory_and_concurrency.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L12_memory_and_concurrency.ipynb) |
+| 13 | [From demo to product](notebooks/day2/L13_from_demo_to_product.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L13_from_demo_to_product.ipynb) |
+| 14 | [When it breaks](notebooks/day2/L14_when_it_breaks.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L14_when_it_breaks.ipynb) |
+| 15 | [Final challenge](notebooks/day2/L15_final_challenge.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L15_final_challenge.ipynb) |
+
+Lectures 1 to 7 are day 1, 8 to 15 day 2. Colab forgets your changes unless you choose *File → Save a copy in Drive*.
 
 ## With or without the board
 
@@ -29,29 +66,38 @@ board = Board()          # answers recorded on our board
 # board.connect()        # uncomment this line to run on the real board
 ```
 
-Lecture 7 and the exercises marked *(real board)* need the board. Another address: `export EDGE_BOARD=http://<address>:8554` before you start Jupyter.
+Lecture 7 and the exercises marked *(real board)* need the board, and a computer in the same network: Colab cannot reach it. The board has another address?
+Write `board = Board("http://<address>:8554")`.
 
-## Good to know
+## Compiling your own model
 
-* **Compiling (Lectures 4, 5, 7) needs Linux on x86-64**, because Rockchip's compiler exists for nothing else that we have tested. On a Mac, use Google Colab for
-  these cells (not tested by us): upload the folder without `.venv`, `!pip install rknn-toolkit2==2.5.0`, restart the session.
-* **What the lectures write** (exported and compiled models, logs) is in `notebooks/work/`. You can delete it at any time.
-* **Updates:** your notebooks have changed, so `git pull` will refuse. `git stash`, `git pull`, `git stash pop` keeps your work.
-* **After an update** restart the kernel, otherwise the old `helpers.py` stays loaded.
-* **`notebooks/common/patients.py` contains the solutions of Lecture 14.** Do not open it before.
+Rockchip's compiler runs only on Linux (x86-64). On Windows and macOS, Lectures 4, 5 and 7 give you the files that it wrote on our computer.
+For the exercises with **other settings or another model**:
 
-## Not in this repository
+1. Open the lecture in Colab and compile there. The first time it installs the compiler, which takes a few minutes.
+2. `from google.colab import files; files.download("my_model.rknn")`
+3. Put the file into `notebooks/work/` on your computer, then `board.upload("my_model.rknn")`.
 
-| | Why | Where it comes from |
+## When something goes wrong
+
+* **`py` is not found** (Windows): install Python from python.org, then open a new terminal.
+* **pip finds no version of `onnxruntime` or `torch`:** your Python is too new or a 32-bit one. Take 3.13, 64-bit.
+* **"DLL load failed"** (Windows): install the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+* **"No such file" during the installation** (Windows): the path of the folder is too long. Move it to `C:\workshop`.
+* **After an update** of the files restart the kernel, otherwise the old `helpers.py` stays loaded.
+* What the lectures write (models, logs) is in `notebooks/work/`. You can delete it at any time.
+* `notebooks/common/patients.py` contains the solutions of Lecture 14. Do not open it before.
+
+## For those who run the workshop
+
+| Not in this repository | Why | Where it comes from |
 |---|---|---|
-| `.venv/` | 1.7 GB, different on every computer | `uv sync` |
 | `board/runtime/librknnrt.so` | Rockchip's own licence | `board/deploy.sh` downloads it |
 | `media/hospital.mp4` | stock video, only for the live view of the board | [media/ATTRIBUTION.md](media/ATTRIBUTION.md) |
-
-## Running the board
 
 * `BOARD=<ssh name> board/deploy.sh` installs or updates the server on the board. Its settings and its key stay there, in `config.yaml`.
 * `uv sync --group board`, then `uv run python -m board.server --config board/config.mock.yaml` runs the same server on a laptop, without an NPU.
 * `animations/render.sh` renders the animations again (`render.sh a03` only those of `a03_*.py`).
+* The *Windows* test under **Actions** runs all lectures but the seventh on a real Windows computer. Start it by hand after bigger changes.
 
 Sources and licences of videos, pictures and models: [media/ATTRIBUTION.md](media/ATTRIBUTION.md)

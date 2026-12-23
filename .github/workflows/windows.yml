@@ -1,0 +1,27 @@
+# Does the way of the README work on Windows? Started by hand: Actions > Windows > Run workflow
+name: Windows
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  lectures:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - shell: bash
+        run: |
+          failed=0
+          for f in notebooks/day*/L*.ipynb; do
+            case $f in *L7_*) continue;; esac          # needs the real board
+            python -m jupyter nbconvert --to notebook --execute --output-dir out "$f" || { echo "::error::$f"; failed=1; }
+          done
+          exit $failed

@@ -24,7 +24,7 @@ CLIPS=(
   "a00_room_monitor         A00Progress6             A00_progress_P8_threads          end"
   "a01_conv_macs            A01aConvSliding        A01a_conv_sliding          end"
   "a01_conv_macs            A01bMacCount           A01b_mac_count             end"
-  "a01_conv_macs            A01CpuGpuNpu           A01_cpu_gpu_npu            still"
+  "a01_conv_macs            A01cThreeProcessors    A01c_three_processors      end"
   "a02_memory_roofline      A02aSharedBus          A02a_shared_bus            end"
   "a02_memory_roofline      A02bRoofline           A02b_roofline              end"
   "a03_latency_throughput   A03aSequential         A03a_sequential            end"

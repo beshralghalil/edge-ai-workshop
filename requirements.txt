@@ -1,0 +1,29 @@
+# Packages of the workshop for pip:   python -m pip install -r requirements.txt      (Windows, macOS, Linux; Python 3.10 to 3.14)
+# With uv you do not need this file: `uv sync` reads pyproject.toml. Keep the versions of both files the same.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+jupyterlab>=4
+ipywidgets>=8
+matplotlib>=3.8
+requests>=2.31
+psutil>=5.9
+onnxruntime>=1.17
+onnxslim>=0.1.40
+
+# up to Python 3.12: the versions that Rockchip's compiler wants
+numpy<=1.26.4; python_version < "3.13"
+opencv-python>=4.8,<4.11; python_version < "3.13"
+onnx>=1.16.1,<=1.18.0; python_version < "3.13"
+torch==2.2.0; python_version < "3.13"
+torchvision==0.17.0; python_version < "3.13"
+
+# newer Python: the newest versions, the compiler does not exist there
+numpy; python_version >= "3.13"
+opencv-python; python_version >= "3.13"
+onnx; python_version >= "3.13"
+torch; python_version >= "3.13"
+torchvision; python_version >= "3.13"
+
+# Rockchip's compiler: only Linux on x86-64. Everywhere else notebooks/common/compiler.py takes its place.
+rknn-toolkit2==2.5.0; sys_platform == "linux" and platform_machine == "x86_64" and python_version < "3.13"
+setuptools<80.1; sys_platform == "linux" and platform_machine == "x86_64" and python_version < "3.13"

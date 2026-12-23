@@ -17,7 +17,7 @@ The notebook cell before or after a clip does the explaining. Concepts that don'
 | L1–L11 | `A00_progress_<milestone>` | loop | Same room, beam on, a person walks in at 1.2 m/s. Every milestone is the whole system with one more optimisation; the beam stops after one frame interval + its latency; the floor marker shows how far they got. Top track: all milestones so far, green = ≥ 10 FPS and ≤ 200 ms. Numbers from `media/milestones.json`. |
 | L1 | `A01a_conv_sliding` | loop | A 3×3 filter slides over an 8×8 grid; products and sums fill the output; MAC counter. |
 | L1 | `A01b_mac_count` | loop | One 3×3, 64→64-channel layer on 80×80 = 236 M MACs; the layers of YOLOv8s add up to ≈ 14.3 G MACs per frame. |
-| L1 | `A01_cpu_gpu_npu` | still | CPU / GPU / NPU: multiply-adds per second per watt (illustrative bars). |
+| L1 | `A01c_three_processors` | loop | The same small layer (32 × 32 INT8 multiplications) on one core each: CPU one row per tick, GPU eight, NPU all of it. Red = an instruction. After 32 ticks: 1, 8 and 32 layers. |
 | L1, L12 | `A02a_shared_bus` | loop | CPU, GPU, NPU, ISP, VPU, RGA all move data through one DRAM bus until it saturates. |
 | L1 | `A02b_roofline` | loop | Roofline: conv under the flat roof, copy-like ops on the slope; doubling TOPS only raises the flat roof. |
 | L2 | `A14a_chip_tour` | loop | One camera frame passes ISP, RGA, NPU and CPU to the beam switch; between two blocks it waits in the shared memory. |

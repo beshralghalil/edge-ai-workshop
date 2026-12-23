@@ -179,10 +179,14 @@ def full_log(path):
     import ctypes
     import logging
     import sys
+    if os.name == "nt":                                      # Windows: compiler.py stands in, there is no C++ part
+        with open(path, "w", encoding="utf-8") as f, contextlib.redirect_stdout(f):
+            yield
+        return
     handlers = [h for name in list(logging.root.manager.loggerDict) + [None] for h in logging.getLogger(name).handlers
                 if isinstance(h, logging.StreamHandler)]
     streams, out, fds = [h.stream for h in handlers], (sys.stdout, sys.stderr), (os.dup(1), os.dup(2))
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         os.dup2(f.fileno(), 1)
         os.dup2(f.fileno(), 2)
         sys.stdout = sys.stderr = f
@@ -205,7 +209,7 @@ def full_log(path):
 
 def read_layers(log_path):
     """The layer table of the compiler log: [(operator, "NPU" or "CPU", input shapes, output shape), ...]"""
-    return re.findall(r"RKNN: \[[\d:.]+\] +\d+ +(\S+) +\S+ +(NPU|CPU) +(\S+) +(\S+)", Path(log_path).read_text())
+    return re.findall(r"RKNN: \[[\d:.]+\] +\d+ +(\S+) +\S+ +(NPU|CPU) +(\S+) +(\S+)", Path(log_path).read_text(encoding="utf-8"))
 
 
 def cosine(a, b):
@@ -551,7 +555,7 @@ class Board:
             print(f"(recorded on our board, {date}; for the real board uncomment board.connect())")
             self.told = True
         if not file.exists():
-            raise RuntimeError(refused.read_text())
+            raise RuntimeError(refused.read_text(encoding="utf-8"))
         return _parse(file.read_bytes(), kind)
 
 

@@ -18,7 +18,7 @@ dependencies = [
     "torch==2.2.0",
     "torchvision==0.17.0",
     "psutil>=5.9",
-    # Converter: Linux only; also built for ARM64, but tested by us on x86-64 (Windows/macOS: WSL2 or Colab)
+    # Converter: Linux only; also built for ARM64, but tested by us on x86-64. Elsewhere: notebooks/common/compiler.py
     "rknn-toolkit2==2.5.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
     "setuptools<80.1; sys_platform == 'linux' and platform_machine == 'x86_64'",   # toolkit imports pkg_resources
 ]
