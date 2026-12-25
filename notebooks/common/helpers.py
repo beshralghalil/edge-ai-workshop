@@ -81,6 +81,134 @@ def bars(values, label, unit="", digits=0, lines={}, limit=None, highlight=None,
     plt.show()
 
 
+def compare_with_camera(r, milestone):
+    """Three rows: this run (the board plays a recorded video), the same version with the real camera, and our target.
+    The numbers of the real camera are in media/milestones.json."""
+    data = json.loads((MEDIA / "milestones.json").read_text(encoding="utf-8"))
+    need, real = data["requirements"], next(m for m in data["milestones"] if m["id"] == milestone)
+    walks = lambda fps, ms: f"{100 * need['walking_speed_m_s'] * (1 / fps + ms / 1000):.0f} cm"
+    print(f"{'':26s}{'FPS':>8s}{'latency':>12s}{'a person walks':>18s}")
+    for name, fps, ms in (("this run, recorded video", r["fps"], r["latency_ms"]["p50"]),
+                          ("real camera", real["fps"], real["latency_ms"])):
+        print(f"{name:26s}{fps:8.1f}{f'{ms:.0f} ms':>12s}{walks(fps, ms):>18s}")
+    fps, ms = need["min_fps"], need["max_latency_ms"]
+    print(f"{'target':26s}{f'>= {fps}':>8s}{f'<= {ms} ms':>12s}{'<= ' + walks(fps, ms):>18s}")
+
+
+def plot_runs(ms):
+    """L6: the time of every single run; the first one in red."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(8, 2.6))
+    ax.plot(range(2, len(ms) + 1), ms[1:], "o", markersize=4, color="#5b7fa6")
+    ax.plot(1, ms[0], "o", markersize=7, color="#c0504d")
+    ax.annotate("first run", (1, ms[0]), xytext=(0, 14), textcoords="offset points")
+    ax.set_ylim(0, max(ms) * 1.3)
+    ax.set_xlabel("run")
+    ax.set_ylabel("time (ms)")
+    ax.spines[["top", "right"]].set_visible(False)
+    plt.tight_layout()
+    plt.show()
+
+
+def show_nv12(raw):
+    """L9: one raw camera picture as it lies in memory: brightness above the line, colour below."""
+    import matplotlib.pyplot as plt
+    h, w = raw.shape[0] * 2 // 3, raw.shape[1]
+    fig, ax = plt.subplots(figsize=(6, 5.2))
+    ax.imshow(raw[::4, ::4], cmap="gray", extent=(0, w, raw.shape[0], 0))
+    ax.axhline(h, color="#d98c3f", lw=2)
+    ax.text(w + 40, h / 2, f"Y: brightness\n{w} × {h}", va="center")
+    ax.text(w + 40, h * 1.25, "UV: colour\nhalf the width,\nhalf the height", va="center")
+    ax.set_xticks([])
+    ax.set_yticks([0, h, raw.shape[0]])
+    plt.tight_layout()
+    plt.show()
+
+
+def show_scores(x, outputs):
+    """L10: the model's input, and next to it the score for "person" in every cell of the three grids."""
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3))
+    axes[0].imshow(x[0])
+    axes[0].set_title("input")
+    for ax, k in zip(axes[1:], (1, 4, 7)):
+        person = outputs[k][0, PERSON]
+        ax.imshow(person, vmin=0, vmax=1, cmap="magma")
+        ax.set_title(f"{person.shape[0]} × {person.shape[1]} cells, best {person.max():.2f}")
+    for ax in axes:
+        ax.set_axis_off()
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_votes(p):
+    """L10: the 16 probabilities for each of the four sides of one box."""
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 4, figsize=(9, 1.9), sharey=True)
+    for ax, name, q in zip(axes, ("left", "top", "right", "bottom"), p):
+        ax.bar(range(16), q, color="#5b7fa6")
+        ax.set_title(f"{name}: {(q * np.arange(16)).sum():.1f} cells", fontsize=10)
+        ax.set_xlabel("distance in cells")
+        ax.spines[["top", "right"]].set_visible(False)
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_people_inside(timeline):
+    """L10: how many people are in the zone, and in colour what the system decides."""
+    import matplotlib.pyplot as plt
+    t, people, inside, clear, _ = np.array(timeline, float).T
+    fig, ax = plt.subplots(figsize=(9, 1.9))
+    ax.step(t, inside, where="post", color="#5b7fa6", lw=2)
+    for start, end, ok in zip(t, t[1:], clear):
+        ax.axvspan(start, end, color="#4a9a6a" if ok else "#c0504d", alpha=0.22, lw=0)
+    ax.set_yticks(range(int(inside.max()) + 2))
+    ax.set_ylabel("people inside")
+    ax.set_xlabel("time (s)       green: CLEAR, red: NOT CLEAR")
+    ax.spines[["top", "right"]].set_visible(False)
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_latency(keeps_all, newest_only, limit=200):
+    """L11: the latency of every picture in two runs of board.pipeline."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(9, 2.8))
+    for r, name, color in [(keeps_all, "keep every picture", "#c0504d"), (newest_only, "newest picture only", "#4a9a6a")]:
+        t, latency = [row[0] for row in r["timeline"]], [row[4] for row in r["timeline"]]
+        ax.plot(t, latency, color=color, lw=2)
+        ax.text(t[-1] + 0.1, latency[-1] + 60, f"{name}\n{r['fps']:.1f} FPS", color=color, va="bottom" if latency[-1] < 1000 else "center")
+    ax.axhline(limit, color="#888", lw=1, ls="--")
+    ax.text(3.2, limit + 40, f"our limit: {limit} ms", color="#666", va="bottom")
+    ax.set_xlim(0, 10.2)
+    ax.set_ylim(0)
+    ax.set_xlabel("moment the picture was taken (s)")
+    ax.set_ylabel("latency (ms)")
+    ax.spines[["top", "right"]].set_visible(False)
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_clear(decisions, dt, marks):
+    """L13, L15: one coloured row for each entry of decisions = {name: [CLEAR or not, every dt seconds]}.
+    marks = {second: text}: vertical lines."""
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(len(decisions), 1, figsize=(9, 2.4), sharex=True)
+    for ax, (name, clear) in zip(axes, decisions.items()):
+        for i, ok in enumerate(clear):
+            ax.axvspan(i * dt, (i + 1) * dt, color="#4a9a6a" if ok else "#c0504d", alpha=0.45, lw=0)
+        for t in marks:
+            ax.axvline(t, color="black", lw=1.2, ls=":")
+        ax.set_yticks([])
+        ax.set_ylabel(name, rotation=0, ha="right", va="center")
+    for t, text in marks.items():
+        axes[0].text(t, 1.05, text, ha="center", transform=axes[0].get_xaxis_transform())
+    axes[-1].set_xlabel("time (s)       green: CLEAR, red: NOT CLEAR")
+    axes[-1].set_xlim(0, len(clear) * dt)
+    plt.tight_layout()
+    plt.show()
+
+
 # ---------------------------------------------------------------- L1: measuring time and counting work
 def count_macs(onnx_path=None):
     """Multiply-accumulates of all convolutions, number of weights, and number of intermediate values."""
@@ -245,6 +373,23 @@ def unletterbox(boxes, scale, pad, w, h):
     return b
 
 
+def profile_steps(function, picture, rounds=10):
+    """Run function(picture, step) several times. Inside it, step(name, result) notes how long the step took and how much it wrote.
+    Returns {step: median ms}, {step: MB} and the last result."""
+    ms, mb = {}, {}
+    for _ in range(rounds):
+        start = time.perf_counter()
+
+        def step(name, result):
+            nonlocal start
+            ms.setdefault(name, []).append((time.perf_counter() - start) * 1000)
+            mb[name] = result.nbytes / 1e6
+            start = time.perf_counter()
+
+        result = function(picture, step)
+    return {name: np.median(v) for name, v in ms.items()}, mb, result
+
+
 # ---------------------------------------------------------------- L10: from tensors to people
 def decode(outputs, conf=0.25, size=640):
     """The 9 YOLOv8 output tensors (3 scales x [box 64ch, class 80ch, class-sum 1ch])
@@ -390,7 +535,6 @@ ZONE = [[587, 1120], [2293, 1067], [2559, 1919], [267, 1919]]        # the prote
 def test_run(monitor, rate=5):
     """Lecture 15: the recorded room, 17 seconds, `rate` frames per second; the camera is silent from 3.0 to 4.0 s.
     Calls monitor.picture(t, nv12) for every frame and asks monitor.clear(now) 25 times per second."""
-    import matplotlib.pyplot as plt
     someone = lambda t: t < 0.95 or 5.75 <= t < 12.95                 # people in the zone, checked by hand
     silent = lambda t: 3.0 <= t < 4.0
     cap = cv2.VideoCapture(str(MEDIA / "clip.mp4"))
@@ -410,18 +554,8 @@ def test_run(monitor, rate=5):
         judged[max(change - 6, 0):change + 8] = False
     dangerous, needless = (yours & ~right & judged), (~yours & right & judged)
 
-    fig, axes = plt.subplots(2, 1, figsize=(9, 2.2), sharex=True)
-    for ax, name, state in zip(axes, ("expected", "yours"), (right, yours)):
-        for i, ok in enumerate(state):
-            ax.axvspan(i / 25, (i + 1) / 25, color="#4a9a6a" if ok else "#c0504d", alpha=0.45, lw=0)
-        ax.set_yticks([])
-        ax.set_ylabel(name, rotation=0, ha="right", va="center")
-    for t, text in ((3.0, "camera silent"), (5.8, "person enters"), (13.0, "person leaves")):
-        axes[0].text(t, 1.05, text, transform=axes[0].get_xaxis_transform())
-    axes[1].set_xlabel("time (s)       green: CLEAR, red: NOT CLEAR")
-    axes[1].set_xlim(0, 17)
-    plt.tight_layout()
-    plt.show()
+    plot_clear({"expected": right, "yours": yours}, 1 / 25,
+               {3.0: "camera silent", 5.8: "person enters", 13.0: "person leaves"})
     print(f"dangerous: {dangerous.sum() / 25:4.1f} s  (CLEAR although it must not be; allowed: 0)")
     print(f"needless:  {needless.sum() / 25:4.1f} s  (NOT CLEAR without a reason; allowed: 1)")
     passed = not dangerous.any() and needless.sum() <= 25

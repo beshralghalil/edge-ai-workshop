@@ -84,7 +84,7 @@ For the exercises with **other settings or another model**:
 * **"No such file" during the installation** (Windows): the path of the folder is too long. Move it to `C:\workshop`.
 * **After an update** of the files restart the kernel, otherwise the old `helpers.py` stays loaded.
 * What the lectures write (models, logs) is in `notebooks/work/`. You can delete it at any time.
-* `notebooks/common/patients.py` contains the solutions of Lecture 14. Do not open it before.
+* `notebooks/common/broken_systems.py` contains the solutions of Lecture 14. Do not open it before.
 
 ## For those who run the workshop
 
