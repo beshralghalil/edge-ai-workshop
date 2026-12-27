@@ -14,6 +14,7 @@ The notebook cell before or after a clip does the explaining. Concepts that don'
 |---|---|---|---|
 | L1 | `A00_room_monitor` | loop | Side view of the treatment room and control room. A staff member walks in (cameras turn red, NOT CLEAR), leaves (CONFIRMING, then CLEAR), the operator starts the beam, someone walks in: beam STOPPED, alarm. |
 | L1 | `A00_system_chain` | still | Cameras, then the sensor board (pre, NPU, post, rule), then interlock and console. |
+| L1 | `A20_regions` | still | The same drawn ceiling picture twice. Left: the detector's ROI is the room, a screen on the wall is an exclusion zone. Right: the auto exposure uses only the grid cells inside the round lens picture. |
 | L1–L11 | `A00_progress_<milestone>` | loop | Same room, beam on, a person walks in at 1.2 m/s. Every milestone is the whole system with one more optimisation; the beam stops after one frame interval + its latency; the floor marker shows how far they got. Top track: all milestones so far, green = ≥ 10 FPS and ≤ 200 ms. Numbers from `media/milestones.json`. |
 | L1 | `A01a_conv_sliding` | loop | A 3×3 filter slides over an 8×8 grid; products and sums fill the output; MAC counter. |
 | L1 | `A01b_mac_count` | loop | One 3×3, 64→64-channel layer on 80×80 = 236 M MACs; the layers of YOLOv8s add up to ≈ 14.3 G MACs per frame. |

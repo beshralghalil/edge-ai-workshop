@@ -69,6 +69,7 @@ CLIPS=(
   "a17_buffers              A17dOverwritten        A17d_overwritten           end"
   "a18_staying_alive        A18aWatchdog           A18a_watchdog              end"
   "a18_staying_alive        A19aHalving            A19a_halving               end"
+  "a20_regions              A20Regions             A20_regions                still"
 )
 
 for row in "${CLIPS[@]}"; do
