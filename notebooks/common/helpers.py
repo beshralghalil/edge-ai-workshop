@@ -13,6 +13,10 @@ import os
 import re
 import time
 from pathlib import Path
+from IPython.display import HTML
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
 
 import cv2
 import numpy as np
@@ -703,3 +707,11 @@ def _parse(content, kind):
     if kind == "jpg":
         return cv2.imdecode(np.frombuffer(content, np.uint8), cv2.IMREAD_COLOR)
     return np.load(io.BytesIO(content), allow_pickle=False)
+
+def show_code(path, style="monokai"):
+    fmt = HtmlFormatter(
+        style=style,
+        noclasses=True,  # inline colors, so they don't affect other outputs
+        cssstyles="color: #f8f8f2; padding: 12px; border-radius: 4px;",
+    )
+    return HTML(highlight(path.read_text(encoding="utf-8"), PythonLexer(), fmt))
