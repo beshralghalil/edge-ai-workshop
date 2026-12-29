@@ -59,7 +59,7 @@
     },
     {
       "id": "P7_fast_post",
-      "lecture": 10,
+      "lecture": 9,
       "label": "fast post-processing",
       "short": "post",
       "fps": 11.8,
@@ -72,7 +72,7 @@
     },
     {
       "id": "P8_threads",
-      "lecture": 11,
+      "lecture": 9,
       "label": "threads",
       "short": "threads",
       "fps": 14.6,

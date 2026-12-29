@@ -1,7 +1,7 @@
 # Edge AI Workshop: ClearRoom
 
 You have an AI model that works on your laptop. How do you get it to run on a small computer in a hospital, fast enough and safely enough?
-In two days and fifteen lectures we build **ClearRoom**, a camera system that sees whether anyone besides the patient is still in the
+In two days and thirteen lectures we build **ClearRoom**, a camera system that sees whether anyone besides the patient is still in the
 treatment room. It runs on a Radxa ROCK 5C (Rockchip RK3588S2).
 
 ![ClearRoom](animations/posters/A00_room_monitor.png)
@@ -17,16 +17,14 @@ treatment room. It runs on a Radxa ROCK 5C (Rockchip RK3588S2).
 | 5 | [Fewer bits](notebooks/day1/L5_fewer_bits.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L5_fewer_bits.ipynb) |
 | 6 | [Running it for real](notebooks/day1/L6_running_it_for_real.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day1/L6_running_it_for_real.ipynb) |
 | 7 | [We challenge you](notebooks/day1/L7_we_challenge_you.ipynb) | needs the board |
-| 8 | [Fast model, slow system](notebooks/day2/L8_fast_model_slow_system.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L8_fast_model_slow_system.ipynb) |
-| 9 | [Camera and preprocessing](notebooks/day2/L9_camera_and_preprocessing.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L9_camera_and_preprocessing.ipynb) |
-| 10 | [From tensors to people](notebooks/day2/L10_from_tensors_to_people.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L10_from_tensors_to_people.ipynb) |
-| 11 | [Doing things at once](notebooks/day2/L11_doing_things_at_once.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L11_doing_things_at_once.ipynb) |
-| 12 | [Memory and concurrency](notebooks/day2/L12_memory_and_concurrency.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L12_memory_and_concurrency.ipynb) |
-| 13 | [From demo to product](notebooks/day2/L13_from_demo_to_product.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L13_from_demo_to_product.ipynb) |
-| 14 | [When it breaks](notebooks/day2/L14_when_it_breaks.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L14_when_it_breaks.ipynb) |
-| 15 | [Final challenge](notebooks/day2/L15_final_challenge.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L15_final_challenge.ipynb) |
+| 8 | [Camera and preprocessing](notebooks/day2/L8_camera_and_preprocessing.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L8_camera_and_preprocessing.ipynb) |
+| 9 | [Fast model, slow system](notebooks/day2/L9_fast_model_slow_system.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L9_fast_model_slow_system.ipynb) |
+| 10 | [Object detection](notebooks/day2/L10_object_detection.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L10_object_detection.ipynb) |
+| 11 | [Object tracking](notebooks/day2/L11_object_tracking.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L11_object_tracking.ipynb) |
+| 12 | [From demo to product](notebooks/day2/L12_from_demo_to_product.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L12_from_demo_to_product.ipynb) |
+| 13 | [Data engineering for computer vision](notebooks/day2/L13_data_engineering.ipynb) | [Colab](https://colab.research.google.com/github/beshralghalil/edge-ai-workshop/blob/main/notebooks/day2/L13_data_engineering.ipynb) |
 
-Lectures 1 to 7 are day 1, 8 to 15 day 2. Colab forgets your changes unless you choose *File → Save a copy in Drive*.
+Lectures 1 to 7 are day 1 (the model and the chip), 8 to 13 day 2 (computer vision, and the way to a product). Colab forgets your changes unless you choose *File → Save a copy in Drive*.
 
 
 ## Way 2: on your own computer (needed for Lecture 7)
@@ -84,7 +82,7 @@ For the exercises with **other settings or another model**:
 * **"No such file" during the installation** (Windows): the path of the folder is too long. Move it to `C:\workshop`.
 * **After an update** of the files restart the kernel, otherwise the old `helpers.py` stays loaded.
 * What the lectures write (models, logs) is in `notebooks/work/`. You can delete it at any time.
-* `notebooks/common/broken_systems.py` contains the solutions of Lecture 14. Do not open it before.
+* **No sliders on day 2?** The slider appears only after you have run the cell. If it still does not, run all cells again (*Runtime → Run all* in Colab, *Run → Run All Cells* in Jupyter).
 
 ## For those who run the workshop
 
@@ -97,5 +95,8 @@ For the exercises with **other settings or another model**:
 * `uv sync --group board`, then `uv run python -m board.server --config board/config.mock.yaml` runs the same server on a laptop, without an NPU.
 * `animations/render.sh` renders the animations again (`render.sh a03` only those of `a03_*.py`).
 * The *Windows* test under **Actions** runs all lectures but the seventh on a real Windows computer. Start it by hand after bigger changes.
+
+This workshop is free and only for teaching. It includes pictures and a short video from the datasets HABBOF and WEPDTOF (Boston University), which are for non-commercial use only:
+please do not use them in paid courses or products.
 
 Sources and licences of videos, pictures and models: [media/ATTRIBUTION.md](media/ATTRIBUTION.md)

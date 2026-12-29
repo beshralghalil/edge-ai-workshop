@@ -70,6 +70,9 @@ CLIPS=(
   "a18_staying_alive        A18aWatchdog           A18a_watchdog              end"
   "a18_staying_alive        A19aHalving            A19a_halving               end"
   "a20_regions              A20Regions             A20_regions                still"
+  "a21_vision               A21Heads               A21_heads                  still"
+  "a21_vision               A21TrackingLoop        A21_tracking_loop          still"
+  "a21_vision               A21DataLoop            A21_data_loop              still"
 )
 
 for row in "${CLIPS[@]}"; do

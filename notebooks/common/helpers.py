@@ -155,7 +155,7 @@ def plot_votes(p):
 
 
 def plot_people_inside(timeline):
-    """L10: how many people are in the zone, and in colour what the system decides."""
+    """How many people are in the zone, and in colour what the system decides."""
     import matplotlib.pyplot as plt
     t, people, inside, clear, _ = np.array(timeline, float).T
     fig, ax = plt.subplots(figsize=(9, 1.9))
@@ -171,7 +171,7 @@ def plot_people_inside(timeline):
 
 
 def plot_latency(keeps_all, newest_only, limit=200):
-    """L11: the latency of every picture in two runs of board.pipeline."""
+    """L9: the latency of every picture in two runs of board.pipeline."""
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(9, 2.8))
     for r, name, color in [(keeps_all, "keep every picture", "#c0504d"), (newest_only, "newest picture only", "#4a9a6a")]:
@@ -346,7 +346,7 @@ def cosine(a, b):
     return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
 
 
-# ---------------------------------------------------------------- L9: preprocessing
+# ---------------------------------------------------------------- L8: preprocessing
 def letterbox(img, size=640, pad_value=114):
     """Scale to fit a size x size square without distortion, pad the rest.
     Returns the square image, the scale factor and the padding (pad_x, pad_y)."""
@@ -390,7 +390,7 @@ def profile_steps(function, picture, rounds=10):
     return {name: np.median(v) for name, v in ms.items()}, mb, result
 
 
-# ---------------------------------------------------------------- L10: from tensors to people
+# ---------------------------------------------------------------- L10: from the output of the model to boxes
 def decode(outputs, conf=0.25, size=640):
     """The 9 YOLOv8 output tensors (3 scales x [box 64ch, class 80ch, class-sum 1ch])
     -> person boxes (N, 4) in network pixels and their scores (N,)."""
